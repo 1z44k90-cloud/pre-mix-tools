@@ -11,9 +11,16 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
       - run: test "$(uname -m)" = x86_64
       - run: cmake -S . -B build -DCMAKE_OSX_ARCHITECTURES=x86_64 -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 -DCMAKE_BUILD_TYPE=Release
       - run: cmake --build build
       - run: lipo -verify_arch x86_64 build/pitch_core_tests
-      - run: xcrun vtool -show-build build/pitch_core_tests
+      - name: Verify minimum macOS version
+        run: |
+          xcrun vtool -show-build build/pitch_core_tests | tee build/load-commands.txt
+          grep -Eq '^[[:space:]]*minos 13\.0(\.0)?
+      - run: ctest --test-dir build --output-on-failure
+ build/load-commands.txt
       - run: ctest --test-dir build --output-on-failure
