@@ -69,15 +69,37 @@ jobs:
           "$RUNNER_TEMP/vst3-validator/bin/Release/validator" "$RUNNER_TEMP/pitch-build/out/PITCH.vst3" \
             | tee "$RUNNER_TEMP/pitch-vst3-validation.txt"
         shell: bash
+      - name: Package validated VST3 for independent host testing
+        run: |
+          stage="$RUNNER_TEMP/vst3-stage"
+          mkdir -p "$stage/licenses"
+          ditto "$RUNNER_TEMP/pitch-build/out/PITCH.vst3" "$stage/PITCH.vst3"
+          deps="$RUNNER_TEMP/pitch-dependencies/iPlug2"
+          cp "$deps/LICENSE.txt" "$stage/licenses/iPlug2.txt"
+          cp "$deps/Dependencies/IPlug/VST3_SDK/LICENSE.txt" "$stage/licenses/VST3-SDK.txt"
+          cp plugins/pitch/README.md "$RUNNER_TEMP/pitch-vst3-validation.txt" "$stage/"
+          printf '%s\n' "$GITHUB_SHA" > "$stage/COMMIT"
+          cd "$RUNNER_TEMP"
+          tar -czf PITCH-VST3-Intel.tar.gz -C "$stage" .
+          shasum -a 256 PITCH-VST3-Intel.tar.gz > PITCH-VST3-Intel.sha256
+      - name: Upload validated VST3
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: PITCH-VST3-Intel
+          path: |
+            ${{ runner.temp }}/PITCH-VST3-Intel.tar.gz
+            ${{ runner.temp }}/PITCH-VST3-Intel.sha256
+          if-no-files-found: error
+          retention-days: 14
       - name: Run Apple AUv2 validator
         run: |
-          au_dir="$HOME/Library/Audio/Plug-Ins/Components"
-          mkdir -p "$au_dir"
-          ditto "$RUNNER_TEMP/pitch-build/out/PITCH.component" "$au_dir/PITCH.component"
+          au_dir="/Library/Audio/Plug-Ins/Components"
+          sudo mkdir -p "$au_dir"
+          sudo ditto "$RUNNER_TEMP/pitch-build/out/PITCH.component" "$au_dir/PITCH.component"
           plutil -p "$au_dir/PITCH.component/Contents/Info.plist"
           nm -gjU "$au_dir/PITCH.component/Contents/MacOS/PITCH" | grep -Fx _PitchPlugin_Factory
-          touch "$au_dir"
-          killall -u "$(id -un)" AudioComponentRegistrar 2>/dev/null || true
+          sudo touch "$au_dir"
+          sudo killall -9 AudioComponentRegistrar 2>/dev/null || true
           for attempt in {1..12}; do
             auval -a > "$RUNNER_TEMP/installed-aus.txt"
             if grep -Eq 'aufx[[:space:]]+Ptch[[:space:]]+Pmxt' "$RUNNER_TEMP/installed-aus.txt"; then break; fi
