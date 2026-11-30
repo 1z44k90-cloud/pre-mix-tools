@@ -20,6 +20,11 @@ iplug_dir="$dependency_dir/iPlug2"
 vst3_dir="$iplug_dir/Dependencies/IPlug/VST3_SDK"
 
 checkout_revision "$iplug_dir" https://github.com/iPlug2/iPlug2.git bae0ef8dae862d181e19abfbe38fcab24e36db8e
+# iPlug2 ships a tracked placeholder where the real SDK checkout belongs.
+if [[ ! -d "$vst3_dir/.git" && -f "$vst3_dir/README.md" ]]; then
+  git -C "$iplug_dir" diff --quiet HEAD -- Dependencies/IPlug/VST3_SDK/README.md
+  mv "$vst3_dir/README.md" "$dependency_dir/iPlug2-VST3-placeholder.md"
+fi
 checkout_revision "$vst3_dir" https://github.com/steinbergmedia/vst3sdk.git 3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96
 
 # Relative Git submodule URLs, if used upstream, resolve against this origin.
