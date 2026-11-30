@@ -20,7 +20,5 @@ jobs:
       - name: Verify minimum macOS version
         run: |
           xcrun vtool -show-build build/pitch_core_tests | tee build/load-commands.txt
-          grep -Eq '^[[:space:]]*minos 13\.0(\.0)?
-      - run: ctest --test-dir build --output-on-failure
- build/load-commands.txt
+          grep -Eq '^[[:space:]]*minos 13\.0(\.0)?$' build/load-commands.txt
       - run: ctest --test-dir build --output-on-failure
