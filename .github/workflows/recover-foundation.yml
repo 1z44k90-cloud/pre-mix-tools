@@ -1,36 +1,23 @@
-name: Recover original foundation history
+name: Verify foundation history
 on:
-  push:
-    paths: ['.github/workflows/recover-foundation.yml']
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/recover-foundation.yml']
 permissions:
-  contents: write
-concurrency: foundation-import
+  contents: read
 jobs:
-  recover:
-    if: github.ref == 'refs/heads/main'
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 4
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
-      - name: Verify snapshot and link original history
-        shell: bash
+          persist-credentials: false
+      - name: Verify original commit and tree
         run: |
-          set -euo pipefail
           original=2026a15581b0414cf150dab8735f0d18b6dce750
-          tree=78312e1d0a946d341ea8ee36b5af15888ecf45f0
-          test "$(git rev-parse '2bf19d6227aaef451495928d56f07770f4754c09^{tree}')" = "$tree"
-          recovered=$(printf '%s' 'dHJlZSA3ODMxMmUxZDBhOTQ2ZDM0MWVhOGVlMzZiNWFmMTU4ODhlY2Y0NWYwCmF1dGhvciBQUkUtTUlYIFRPT0xTIEJvb3RzdHJhcCA8cHJlbWl4LWJvb3RzdHJhcEB1c2Vycy5ub3JlcGx5LmdpdGh1Yi5jb20+IDE3OTYwNzEzMDcgLTA4MDAKY29tbWl0dGVyIFBSRS1NSVggVE9PTFMgQm9vdHN0cmFwIDxwcmVtaXgtYm9vdHN0cmFwQHVzZXJzLm5vcmVwbHkuZ2l0aHViLmNvbT4gMTc5NjA3MTMwNyAtMDgwMAoKZmVhdDogYm9vdHN0cmFwIFBJVENIIGFuZCB2ZXJpZnkgcG9ydGFibGUgcGFzcy10aHJvdWdoCg==' | base64 -d | git hash-object -t commit -w --stdin)
-          test "$recovered" = "$original"
+          git merge-base --is-ancestor "$original" HEAD
+          test "$(git rev-parse "$original^{tree}")" = 78312e1d0a946d341ea8ee36b5af15888ecf45f0
           git fsck --full
-          git fetch origin main
-          tip=$(git rev-parse origin/main)
-          if git merge-base --is-ancestor "$original" "$tip"; then exit 0; fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          merged=$(git commit-tree "$tip^{tree}" -p "$tip" -p "$original" -m 'chore: link verified original checkpoint history')
-          git push origin "$merged:refs/heads/main"
-          git fetch origin main
-          git merge-base --is-ancestor "$original" origin/main
