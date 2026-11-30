@@ -1,1 +1,0 @@
-El checkpoint original tiene el commit 2026a15581b0414cf150dab8735f0d18b6dce750 y el árbol 78312e1d0a946d341ea8ee36b5af15888ecf45f0. Consultar #1 para la evidencia de recuperación y el estado de integración.
