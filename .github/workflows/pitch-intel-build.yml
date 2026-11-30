@@ -1,0 +1,106 @@
+name: PITCH Intel plugins
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/pitch-intel-build.yml'
+      - 'plugins/pitch/**'
+      - 'core/**'
+      - 'tests/**'
+      - 'CMakeLists.txt'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pitch-intel-build.yml'
+      - 'plugins/pitch/**'
+      - 'core/**'
+      - 'tests/**'
+      - 'CMakeLists.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pitch-intel-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plugins:
+    runs-on: macos-15-intel
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build PITCH with the Intel macOS toolchain
+        run: |
+          test "$(uname -m)" = x86_64
+          xcodebuild -version
+          cmake --version
+          bash plugins/pitch/fetch-dependencies.sh "$RUNNER_TEMP/pitch-dependencies"
+          cmake -S plugins/pitch -B "$RUNNER_TEMP/pitch-build" -G Ninja \
+            -DIPLUG2_DIR="$RUNNER_TEMP/pitch-dependencies/iPlug2" \
+            -DCMAKE_OSX_ARCHITECTURES=x86_64 -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 \
+            -DCMAKE_BUILD_TYPE=Release
+          cmake --build "$RUNNER_TEMP/pitch-build" --parallel 4
+          ctest --test-dir "$RUNNER_TEMP/pitch-build" --output-on-failure --no-tests=error
+      - name: Verify and ad hoc sign both bundles
+        run: |
+          output="$RUNNER_TEMP/pitch-build/out"
+          for bundle in "$output/PITCH.vst3" "$output/PITCH.component"; do
+            binary="$bundle/Contents/MacOS/PITCH"
+            test "$(lipo -archs "$binary")" = x86_64
+            xcrun vtool -show-build "$binary" | tee -a "$RUNNER_TEMP/pitch-platform.txt"
+            xcrun vtool -show-build "$binary" | awk '$1 == "minos" && $2 == "13.0" { found = 1 } END { exit !found }'
+            plutil -lint "$bundle/Contents/Info.plist"
+            test "$(plutil -extract LSMinimumSystemVersion raw "$bundle/Contents/Info.plist")" = 13.0
+            codesign --force --sign - "$bundle"
+            codesign --verify --strict --verbose "$bundle"
+          done
+      - name: Run Steinberg VST3 validator
+        run: |
+          sdk="$RUNNER_TEMP/pitch-dependencies/iPlug2/Dependencies/IPlug/VST3_SDK"
+          cmake -S "$sdk" -B "$RUNNER_TEMP/vst3-validator" -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=x86_64 \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 -DSMTG_ENABLE_VSTGUI_SUPPORT=OFF \
+            -DSMTG_ENABLE_VST3_PLUGIN_EXAMPLES=OFF -DSMTG_ENABLE_VST3_HOSTING_EXAMPLES=OFF
+          cmake --build "$RUNNER_TEMP/vst3-validator" --target validator --parallel 4
+          "$RUNNER_TEMP/vst3-validator/bin/Release/validator" "$RUNNER_TEMP/pitch-build/out/PITCH.vst3" \
+            | tee "$RUNNER_TEMP/pitch-vst3-validation.txt"
+        shell: bash
+      - name: Run Apple AUv2 validator
+        run: |
+          au_dir="$HOME/Library/Audio/Plug-Ins/Components"
+          mkdir -p "$au_dir"
+          ditto "$RUNNER_TEMP/pitch-build/out/PITCH.component" "$au_dir/PITCH.component"
+          auval -v aufx Ptch Pmxt | tee "$RUNNER_TEMP/pitch-au-validation.txt"
+          grep -q 'AU VALIDATION SUCCEEDED' "$RUNNER_TEMP/pitch-au-validation.txt"
+        shell: bash
+      - name: Package validated internal bundles
+        run: |
+          output="$RUNNER_TEMP/pitch-build/out"
+          deps="$RUNNER_TEMP/pitch-dependencies/iPlug2"
+          sdk="$deps/Dependencies/IPlug/VST3_SDK"
+          stage="$RUNNER_TEMP/pitch-stage"
+          mkdir -p "$stage/licenses"
+          ditto "$output/PITCH.vst3" "$stage/PITCH.vst3"
+          ditto "$output/PITCH.component" "$stage/PITCH.component"
+          cp "$deps/LICENSE.txt" "$stage/licenses/iPlug2.txt"
+          cp "$sdk/LICENSE.txt" "$stage/licenses/VST3-SDK.txt"
+          cp plugins/pitch/README.md "$stage/README.md"
+          cp "$RUNNER_TEMP"/pitch-{platform,vst3-validation,au-validation}.txt "$stage/"
+          printf 'Commit %s\nmacOS deployment target 13.0\nArchitecture x86_64\nAd hoc signed; no notarization\n' \
+            "$GITHUB_SHA" > "$stage/BUILD.txt"
+          tar -czf "$RUNNER_TEMP/PITCH-macOS-x86_64.tar.gz" -C "$stage" .
+          cd "$RUNNER_TEMP"
+          shasum -a 256 PITCH-macOS-x86_64.tar.gz > PITCH-macOS-x86_64.sha256
+      - name: Upload private CI artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: PITCH-macOS-x86_64
+          path: |
+            ${{ runner.temp }}/PITCH-macOS-x86_64.tar.gz
+            ${{ runner.temp }}/PITCH-macOS-x86_64.sha256
+          if-no-files-found: error
+          retention-days: 14
