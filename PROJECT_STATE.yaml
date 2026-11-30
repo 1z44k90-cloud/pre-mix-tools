@@ -1,19 +1,17 @@
 project: pre-mix-tools
 version: 0.0.1
-phase: foundation
-status: CHECKPOINTED
-objective: "PITCH monofónico automático para macOS x86_64"
-active_task: F02
-responsible: Project Manager
+phase: integration
+status: TESTING
+repository: https://github.com/1z44k90-cloud/pre-mix-tools
 branch: main
-reference: "commit que contiene este archivo"
-blockers:
-  - "GitHub no devolvió un repositorio dedicado y este entorno carece de acceso autenticado para crearlo"
-  - "ECC y runner macOS pendientes de verificar"
-next_action: "Vincular un repositorio privado autorizado, subir el checkpoint y verificar CI e Issues"
-build:
-  macos_plugin: NOT_TESTED
-  daw:
-    fl_studio_vst3: NOT_TESTED
-    logic_au_v2: NOT_TESTED
-    ableton_12_vst3: NOT_TESTED
+foundation: 2026a15581b0414cf150dab8735f0d18b6dce750
+verified_tree: 78312e1d0a946d341ea8ee36b5af15888ecf45f0
+history: "Original commit is an ancestor of main"
+active_issue: 2
+issues: {recovery_ci: 1, intel_build: 2, orchestration: 3, research: 4}
+responsible: Project Manager
+tests: {portable_gcc: PASS, daw_fl_vst3: NOT_TESTED, daw_logic_au: NOT_TESTED, daw_live_vst3: NOT_TESTED}
+codex: "Authenticated CLI and verified private repository reads and writes"
+ecc: NOT_VERIFIED
+next_action: "Check latest Actions runs and issue 2, build and validate the VST3/AUv2 pass-through adapters."
+recovery: "Read AGENTS.md, run tools/bootstrap.py, inspect issues and PRs before selecting work."
