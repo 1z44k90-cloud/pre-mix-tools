@@ -12,6 +12,11 @@ issues: {recovery_ci: 1, intel_build: 2, orchestration: 3, research: 4}
 responsible: Project Manager
 tests: {portable_gcc: PASS, daw_fl_vst3: NOT_TESTED, daw_logic_au: NOT_TESTED, daw_live_vst3: NOT_TESTED}
 codex: "Authenticated CLI and verified private repository reads and writes"
-ecc: NOT_VERIFIED
+ecc: "2.2.3 verification-loop detected and enabled by Codex app-server. See orchestration/ECC.md."
+scheduled_loop: "Daily 09:00 America/Tijuana. External scheduler ID and operating limits in issue 3."
+portable_ci: PASS
+intel_core_ci: PASS
+build_pr: 7
+host_qa_issue: 8
 next_action: "Check latest Actions runs and issue 2, build and validate the VST3/AUv2 pass-through adapters."
 recovery: "Read AGENTS.md, run tools/bootstrap.py, inspect issues and PRs before selecting work."
