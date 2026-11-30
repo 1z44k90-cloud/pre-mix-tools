@@ -74,6 +74,15 @@ jobs:
           au_dir="$HOME/Library/Audio/Plug-Ins/Components"
           mkdir -p "$au_dir"
           ditto "$RUNNER_TEMP/pitch-build/out/PITCH.component" "$au_dir/PITCH.component"
+          plutil -p "$au_dir/PITCH.component/Contents/Info.plist"
+          nm -gjU "$au_dir/PITCH.component/Contents/MacOS/PITCH" | grep -Fx _PitchPlugin_Factory
+          touch "$au_dir"
+          killall -u "$(id -un)" AudioComponentRegistrar 2>/dev/null || true
+          for attempt in {1..12}; do
+            auval -a > "$RUNNER_TEMP/installed-aus.txt"
+            if grep -Eq 'aufx[[:space:]]+Ptch[[:space:]]+Pmxt' "$RUNNER_TEMP/installed-aus.txt"; then break; fi
+            sleep 2
+          done
           auval -v aufx Ptch Pmxt | tee "$RUNNER_TEMP/pitch-au-validation.txt"
           grep -q 'AU VALIDATION SUCCEEDED' "$RUNNER_TEMP/pitch-au-validation.txt"
         shell: bash
