@@ -1,0 +1,24 @@
+name: Ventura Intel core
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+concurrency:
+  group: intel-core-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: macos-15-intel
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: test "$(uname -m)" = x86_64
+      - run: cmake -S . -B build -DCMAKE_OSX_ARCHITECTURES=x86_64 -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build
+      - run: test "$(lipo -archs build/pitch_core_tests)" = x86_64
+      - name: Verify minimum macOS version
+        run: |
+          xcrun vtool -show-build build/pitch_core_tests | tee build/load-commands.txt
+          grep -Eq '^[[:space:]]*minos 13\.0(\.0)?$' build/load-commands.txt
+      - run: ctest --test-dir build --output-on-failure
