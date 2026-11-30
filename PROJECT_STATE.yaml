@@ -1,0 +1,19 @@
+project: pre-mix-tools
+version: 0.0.1
+phase: foundation
+status: CHECKPOINTED
+objective: "PITCH monofónico automático para macOS x86_64"
+active_task: F02
+responsible: Project Manager
+branch: main
+reference: "commit que contiene este archivo"
+blockers:
+  - "GitHub no devolvió un repositorio dedicado y este entorno carece de acceso autenticado para crearlo"
+  - "ECC y runner macOS pendientes de verificar"
+next_action: "Vincular un repositorio privado autorizado, subir el checkpoint y verificar CI e Issues"
+build:
+  macos_plugin: NOT_TESTED
+  daw:
+    fl_studio_vst3: NOT_TESTED
+    logic_au_v2: NOT_TESTED
+    ableton_12_vst3: NOT_TESTED
