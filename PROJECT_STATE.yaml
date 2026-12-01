@@ -1,6 +1,6 @@
 project: pre-mix-tools
 version: 0.1.0
-phase: integration
+phase: f0_research
 status: TESTING
 repository: https://github.com/1z44k90-cloud/pre-mix-tools
 branch: main
@@ -10,7 +10,7 @@ history: "Original commit is an ancestor of main"
 active_issue: 4
 issues: {recovery_ci: 1, intel_build: 2, orchestration: 3, research: 4}
 responsible: Project Manager
-tests: {portable_gcc: PASS, daw_fl_vst3: NOT_TESTED, daw_logic_au: NOT_TESTED, daw_live_vst3: NOT_TESTED}
+tests: {portable_gcc: PASS, daw_fl_vst3: MANUAL_PASS, daw_logic_au: MANUAL_PASS, daw_live_vst3: DEFERRED_NOT_TESTED}
 codex: "Authenticated CLI and verified private repository reads and writes"
 ecc: "2.2.3 verification-loop detected and enabled by Codex app-server. See orchestration/ECC.md."
 scheduled_loop: "Daily 09:00 America/Tijuana. External scheduler ID and operating limits in issue 3."
@@ -18,7 +18,7 @@ portable_ci: PASS
 intel_core_ci: PASS
 build_pr: 7
 host_qa_issue: 8
-next_action: "Issue #4: generar señales de tono sostenido, salto y vibrato con F0 de referencia para medir error en cents y cambios de nota espurios."
+next_action: "Issue #4: medir confusiones de octava con armónicos y comparar el baseline con un detector por periodicidad."
 recovery: "Read AGENTS.md, run tools/bootstrap.py, inspect issues and PRs before selecting work."
 checkpoint:
   issue: 2
@@ -29,4 +29,10 @@ checkpoint:
   dependency_pins: plugins/pitch/fetch-dependencies.sh
   validators: {steinberg: PASS, auval: PASS}
   artifacts: {PITCH-macOS-x86_64: 15424225862, PITCH-VST3-Intel: 15423129417}
-  limitation: "Paso directo. Firma ad hoc. Pruebas en DAW pendientes en #8."
+  limitation: "Paso directo. Firma ad hoc. QA manual FL y Logic aprobada en #8. Render y pico residual pendientes. Ableton diferido."
+f0_lab:
+  issue: 4
+  branch: lab/f0-baseline
+  entry: benchmarks/f0/f0_lab.py
+  validation: "Dos pruebas locales aprobadas. 582 ventanas sintéticas, 32 ms, salto de análisis de 10 ms."
+  results: "Vibrato p95 2.365 cents o menos. Adquisición del salto ~22 ms. Pico de error transitorio 295.38 cents o menos."
