@@ -70,3 +70,12 @@ adaptive_window_checkpoint:
   measurements: benchmarks/f0/f0_adaptive_results.json
   decision: KEEP_FIXED_32_REFERENCE
   state: CLASSIC_BASELINE_FROZEN_FOR_PORT
+
+hybrid_h1_checkpoint:
+  issue: 4
+  branch: lab/hybrid-feasibility
+  frozen_evaluator: aef620250c53a54a156ef2d2b8afc7ab8b674220
+  results_commit: af3fe0cdd89fb526098eb5b76c0ca089e26b7a39
+  measurements: benchmarks/f0/h1_results.json
+  decision: REJECT_H1_SECONDARY_GATES
+  next: "Issue 15: golden vectors for independent NACF32 C++ parity."
