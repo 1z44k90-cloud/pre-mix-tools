@@ -30,14 +30,40 @@ jobs:
             echo "Detector benchmark inputs unchanged; reusing prior evidence."
             exit 0
           fi
-          lipo -verify_arch x86_64 build/nacf_benchmark
-          xcrun vtool -show-build build/nacf_benchmark | grep -Eq '^[[:space:]]*minos 13\.0(\.0)?$'
+          lipo build/nacf_benchmark -verify_arch x86_64
+          xcrun vtool -show-build build/nacf_benchmark | tee build/nacf-load-commands.txt | grep -Eq '^[[:space:]]*minos 13\.0(\.0)?$'
           build/nacf_benchmark --offline | tee build/nacf-intel.md >> "$GITHUB_STEP_SUMMARY"
-          tar -czf build/nacf-ventura.tar.gz -C build nacf_benchmark nacf-intel.md
+          otool -L build/nacf_benchmark > build/nacf-libraries.txt
+          printf '%s\n' "$GITHUB_SHA" > build/REVISION.txt
+          cat > build/README.txt <<'GUIDE'
+          NACF - prueba sostenida en macOS Ventura Intel
+          Este paquete contiene un ejecutable precompilado. Requiere macOS 13 Intel.
+          CI mide macOS 15 Intel con destino mínimo 13.0. Ventura está pendiente.
+          En Terminal, entrar en la carpeta extraída y ejecutar:
+            shasum -a 256 -c SHA256SUMS
+            sw_vers > nacf-owner-system.txt
+            sysctl -n machdep.cpu.brand_string >> nacf-owner-system.txt
+            caffeinate -i ./nacf_benchmark --paced > nacf-ventura-paced.md 2>&1
+            echo $? > nacf-exit-status.txt
+          Duración aproximada de 120 minutos, 12 combinaciones de 600 segundos.
+          Guardar los tres archivos nacf-owner-system.txt, nacf-ventura-paced.md y
+          nacf-exit-status.txt en el Issue 15 junto con REVISION.txt.
+          Criterios por configuración: p99 <=25% del plazo, cero incumplimientos.
+          El código 0 indica que el programa aprobó sus comprobaciones.
+          Usar el Mac conectado a corriente y registrar otras cargas de trabajo.
+          Si macOS bloquea la ejecución, registrar el aviso exacto en Issue 15.
+          Conservar la configuración de seguridad. No requiere Xcode ni Homebrew.
+          GUIDE
+          (cd build && shasum -a 256 nacf_benchmark nacf-intel.md nacf-load-commands.txt nacf-libraries.txt REVISION.txt README.txt > SHA256SUMS)
+          tar -czf build/nacf-ventura.tar.gz -C build nacf_benchmark nacf-intel.md nacf-load-commands.txt nacf-libraries.txt REVISION.txt README.txt SHA256SUMS
+          (cd build && shasum -a 256 nacf-ventura.tar.gz > nacf-ventura.tar.gz.sha256)
+          cat build/nacf-ventura.tar.gz.sha256 >> "$GITHUB_STEP_SUMMARY"
       - name: Preserve Intel executable and measurements for Ventura qualification
         if: hashFiles('build/nacf-ventura.tar.gz') != ''
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: nacf-ventura-intel
-          path: build/nacf-ventura.tar.gz
+          path: |
+            build/nacf-ventura.tar.gz
+            build/nacf-ventura.tar.gz.sha256
           retention-days: 14
