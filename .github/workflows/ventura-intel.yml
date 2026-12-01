@@ -30,4 +30,14 @@ jobs:
             echo "Detector benchmark inputs unchanged; reusing prior evidence."
             exit 0
           fi
-          build/nacf_benchmark --offline | tee -a "$GITHUB_STEP_SUMMARY"
+          lipo -verify_arch x86_64 build/nacf_benchmark
+          xcrun vtool -show-build build/nacf_benchmark | grep -Eq '^[[:space:]]*minos 13\.0(\.0)?$'
+          build/nacf_benchmark --offline | tee build/nacf-intel.md >> "$GITHUB_STEP_SUMMARY"
+          tar -czf build/nacf-ventura.tar.gz -C build nacf_benchmark nacf-intel.md
+      - name: Preserve Intel executable and measurements for Ventura qualification
+        if: hashFiles('build/nacf-ventura.tar.gz') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nacf-ventura-intel
+          path: build/nacf-ventura.tar.gz
+          retention-days: 14
