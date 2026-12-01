@@ -1,5 +1,5 @@
 project: pre-mix-tools
-version: 0.0.1
+version: 0.1.0
 phase: integration
 status: TESTING
 repository: https://github.com/1z44k90-cloud/pre-mix-tools
@@ -7,7 +7,7 @@ branch: main
 foundation: 2026a15581b0414cf150dab8735f0d18b6dce750
 verified_tree: 78312e1d0a946d341ea8ee36b5af15888ecf45f0
 history: "Original commit is an ancestor of main"
-active_issue: 2
+active_issue: 4
 issues: {recovery_ci: 1, intel_build: 2, orchestration: 3, research: 4}
 responsible: Project Manager
 tests: {portable_gcc: PASS, daw_fl_vst3: NOT_TESTED, daw_logic_au: NOT_TESTED, daw_live_vst3: NOT_TESTED}
@@ -18,5 +18,15 @@ portable_ci: PASS
 intel_core_ci: PASS
 build_pr: 7
 host_qa_issue: 8
-next_action: "Check latest Actions runs and issue 2, build and validate the VST3/AUv2 pass-through adapters."
+next_action: "Issue #4: generar señales de tono sostenido, salto y vibrato con F0 de referencia para medir error en cents y cambios de nota espurios."
 recovery: "Read AGENTS.md, run tools/bootstrap.py, inspect issues and PRs before selecting work."
+checkpoint:
+  issue: 2
+  merge: 306d5f68b3da9f8053dc0ba0ddbb9adb32b0cf36
+  tested_revision: 79801436f503cd95621023d1a3abb97759b017b1
+  plugin_ci_run: 46513039576
+  platform: macos-15-intel / x86_64 / macOS target 13.0
+  dependency_pins: plugins/pitch/fetch-dependencies.sh
+  validators: {steinberg: PASS, auval: PASS}
+  artifacts: {PITCH-macOS-x86_64: 15424225862, PITCH-VST3-Intel: 15423129417}
+  limitation: "Paso directo. Firma ad hoc. Pruebas en DAW pendientes en #8."
