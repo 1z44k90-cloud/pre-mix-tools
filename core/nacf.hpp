@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstddef>
 #include <cstdint>
 
 namespace premix {
@@ -55,6 +56,14 @@ class Nacf {
     result = {end_, 0., 0.};
     analyze(result);
     return true;
+  }
+
+  // Sink runs inline on each completed frame and must be audio-thread safe.
+  template <typename Sample, typename Sink>
+  void processBlock(const Sample* samples, std::size_t count, Sink&& emit) noexcept {
+    NacfFrame frame;
+    for (std::size_t i = 0; i < count; ++i)
+      if (push(static_cast<double>(samples[i]), frame)) emit(frame);
   }
 
  private:
