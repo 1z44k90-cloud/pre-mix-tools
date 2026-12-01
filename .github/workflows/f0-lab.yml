@@ -14,5 +14,8 @@ jobs:
           persist-credentials: false
       - working-directory: benchmarks/f0
         run: |
+          python3 -m venv "$RUNNER_TEMP/pitch-lab-env"
+          source "$RUNNER_TEMP/pitch-lab-env/bin/activate"
+          python3 -m pip install --only-binary=:all: numpy==2.3.5
           python3 -m unittest
           python3 f0_lab.py
