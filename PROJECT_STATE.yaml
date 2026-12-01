@@ -18,7 +18,7 @@ portable_ci: PASS
 intel_core_ci: PASS
 build_pr: 7
 host_qa_issue: 8
-next_action: "Issue #4: ampliar a vocales sintéticas por registro y portamentos, después comparar YIN con igual ventana y rango. Ver docs/research/F0.md."
+next_action: "Issue #4: comparar YIN con NACF sobre los mismos cuadros. Revisar docs/research/F0.md antes de experimentar con Hybrid DSP o Neural."
 recovery: "Read AGENTS.md, run tools/bootstrap.py, inspect issues and PRs before selecting work."
 checkpoint:
   issue: 2
@@ -44,4 +44,12 @@ periodicity_experiment:
   measurements: benchmarks/f0/f0_results.json
   baseline_merge: f1c2d75530ff92d9908b0f5037cc1a115e18289e
   frames_per_method: 1358
+  status: OFFLINE_MEASURED
+
+vowel_glide_experiment:
+  issue: 4
+  baseline_merge: 2bee275e7b964c8748de591933f12b8306ed4c52
+  report: docs/research/F0_VOWELS_AND_GLIDES.md
+  results: benchmarks/f0/f0_vowel_glide_results.json
+  frames_per_detector: 2716
   status: OFFLINE_MEASURED
