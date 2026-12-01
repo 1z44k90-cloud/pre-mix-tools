@@ -18,7 +18,7 @@ portable_ci: PASS
 intel_core_ci: PASS
 build_pr: 7
 host_qa_issue: 8
-next_action: "Issue #4: comparar YIN con NACF sobre los mismos cuadros. Revisar docs/research/F0.md antes de experimentar con Hybrid DSP o Neural."
+next_action: "Issue #4: comparar selector causal de ventana con NACF fija 24/32 ms en ataques, ruido y rampas reservadas. Consultar F0.md antes del candidato híbrido."
 recovery: "Read AGENTS.md, run tools/bootstrap.py, inspect issues and PRs before selecting work."
 checkpoint:
   issue: 2
@@ -52,4 +52,12 @@ vowel_glide_experiment:
   report: docs/research/F0_VOWELS_AND_GLIDES.md
   results: benchmarks/f0/f0_vowel_glide_results.json
   frames_per_detector: 2716
+  status: OFFLINE_MEASURED
+
+yin_checkpoint:
+  branch: lab/yin-vs-nacf
+  issue: 4
+  baseline_merge: 63695c82661b18a41c7f44e22c8d9b9baedfd1e0
+  frames_per_detector: 4074
+  report: docs/research/F0_YIN.md
   status: OFFLINE_MEASURED
