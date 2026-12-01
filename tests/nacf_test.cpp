@@ -58,28 +58,28 @@ bool replay(premix::Nacf& detector, int rate, int ms, int block) {
   while (sample < rate / 2) {
     const int count = block ? block : variable[blocks++ % 6];
     const int end = std::min(sample + count, rate / 2);
-    for (; sample < end; ++sample) {
-      premix::NacfFrame frame{};
-      const double value = input.next(sample, rate);
-      in_audio = true;
-      const bool ready = detector.push(value, frame);
-      in_audio = false;
-      const bool due = row < sizeof(expected)/sizeof(*expected) &&
-          expected[row].rate == rate && expected[row].ms == ms &&
-          expected[row].end == static_cast<unsigned>(sample + 1);
-      if (ready != due) return false;
-      if (!ready) continue;
+    double buffer[256];
+    const int start = sample;
+    for (; sample < end; ++sample) buffer[sample - start] = input.next(sample, rate);
+    bool valid = true;
+    in_audio = true;
+    detector.processBlock(buffer, end - start, [&](const premix::NacfFrame& frame) {
+      if (row >= sizeof(expected)/sizeof(*expected) || expected[row].rate != rate ||
+          expected[row].ms != ms || frame.end <= static_cast<unsigned>(start) ||
+          frame.end > static_cast<unsigned>(end)) { valid = false; return; }
       const auto& oracle = expected[row++];
       if (frame.end != oracle.end || !std::isfinite(frame.hz) ||
           !std::isfinite(frame.confidence) || frame.hz < 0 ||
-          (frame.hz == 0) != (oracle.hz == 0)) return false;
+          (frame.hz == 0) != (oracle.hz == 0)) { valid = false; return; }
       const double cents = oracle.hz ? std::abs(1200 * std::log2(frame.hz / oracle.hz)) : 0;
       const double confidence = std::abs(frame.confidence - oracle.confidence);
       worst_cents = std::max(cents, worst_cents);
       worst_confidence = std::max(confidence, worst_confidence);
-      if (cents > 1 || confidence > 1e-8) return false;
+      if (cents > 1 || confidence > 1e-8) valid = false;
       ++comparisons;
-    }
+    });
+    in_audio = false;
+    if (!valid) return false;
   }
   return row > first && (row == sizeof(expected)/sizeof(*expected) ||
          expected[row].rate != rate || expected[row].ms != ms);
