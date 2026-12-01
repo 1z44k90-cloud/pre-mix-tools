@@ -1,13 +1,13 @@
 project: pre-mix-tools
 version: 0.1.0
-phase: f0_research
+phase: f0_cpp_parity
 status: TESTING
 repository: https://github.com/1z44k90-cloud/pre-mix-tools
 branch: main
 foundation: 2026a15581b0414cf150dab8735f0d18b6dce750
 verified_tree: 78312e1d0a946d341ea8ee36b5af15888ecf45f0
 history: "Original commit is an ancestor of main"
-active_issue: 4
+active_issue: 15
 issues: {recovery_ci: 1, intel_build: 2, orchestration: 3, research: 4}
 responsible: Project Manager
 tests: {portable_gcc: PASS, daw_fl_vst3: MANUAL_PASS, daw_logic_au: MANUAL_PASS, daw_live_vst3: DEFERRED_NOT_TESTED}
@@ -79,3 +79,12 @@ hybrid_h1_checkpoint:
   measurements: benchmarks/f0/h1_results.json
   decision: REJECT_H1_SECONDARY_GATES
   next: "Issue 15: golden vectors for independent NACF32 C++ parity."
+
+nacf_cpp_checkpoint:
+  issue: 15
+  branch: dsp/nacf-cpp17
+  frozen_oracle: 0cb28c33b340d042c0742f85ed5e947e95172c56
+  core: core/nacf.hpp
+  parity: "GCC 14 Release and UBSan PASS. 190 unique oracle frames x 4 partitions; zero voicing or timestamp mismatches; max 1.154e-12 cent, confidence delta < 4.45e-16; zero observed new/new[]."
+  performance: "Compare Intel CI summary (--offline, macOS 15 Intel target 13.0) with actual Intel Ventura paced run. Neither Linux smoke nor accelerated CI satisfies the Ventura wall-clock gate."
+  next: "Verify PR CI and capture 600 s paced per configuration on Ventura Intel; then integrate read-only monitoring in PITCH VST3 and AUv2 with real recorded voices."
