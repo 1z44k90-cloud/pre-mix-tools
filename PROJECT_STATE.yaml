@@ -18,7 +18,7 @@ portable_ci: PASS
 intel_core_ci: PASS
 build_pr: 7
 host_qa_issue: 8
-next_action: "Issue #4: comparar selector causal de ventana con NACF fija 24/32 ms en ataques, ruido y rampas reservadas. Consultar F0.md antes del candidato híbrido."
+next_action: "Issue #4: iniciar evaluación de viabilidad del híbrido de baja complejidad en laboratorio contra NACF congelada. Aplicar las puertas de F0.md para paridad C++ y tiempo real."
 recovery: "Read AGENTS.md, run tools/bootstrap.py, inspect issues and PRs before selecting work."
 checkpoint:
   issue: 2
@@ -61,3 +61,12 @@ yin_checkpoint:
   frames_per_detector: 4074
   report: docs/research/F0_YIN.md
   status: OFFLINE_MEASURED
+
+adaptive_window_checkpoint:
+  issue: 4
+  baseline_merge: 75426ab8c431dd7788a182aaaefeb73b1c25d8d4
+  protocol_commit: 11185cd6705605b18f1492951ebb077dd6945f0c
+  report: docs/research/F0_ADAPTIVE_RESULTS.md
+  measurements: benchmarks/f0/f0_adaptive_results.json
+  decision: KEEP_FIXED_32_REFERENCE
+  state: CLASSIC_BASELINE_FROZEN_FOR_PORT
