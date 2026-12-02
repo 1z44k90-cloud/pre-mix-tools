@@ -22,7 +22,7 @@ jobs:
           mkdir kit
           clang++ -std=c++17 -O3 -Wall -Wextra -arch x86_64 -mmacosx-version-min=13.0 -Icore tests/nacf_hal.cpp -framework CoreAudio -framework CoreFoundation -o kit/nacf_hal
           lipo kit/nacf_hal -verify_arch x86_64
-          xcrun vtool -show-build kit/nacf_hal --qualify 44100 64 32 2 > kit/load-commands.txt
+          xcrun vtool -show-build kit/nacf_hal > kit/load-commands.txt
           grep -Eq '^[[:space:]]*minos 13\.0(\.0)?$' kit/load-commands.txt
           otool -L kit/nacf_hal > kit/libraries.txt
           cp tools/hal/Calificar-HAL.sh tools/hal/Comando-HAL-sostenido.txt kit/
@@ -31,7 +31,7 @@ jobs:
         shell: bash
         run: |
           status=0
-          kit/nacf_hal > kit/ci-blocks.csv 2> kit/ci-report.txt || status=$?
+          kit/nacf_hal --qualify 44100 64 32 2 > kit/ci-blocks.csv 2> kit/ci-report.txt || status=$?
           echo "$status" > kit/ci-exit.txt
           cat kit/ci-report.txt >> "$GITHUB_STEP_SUMMARY"
           echo "HAL smoke exit $status" >> "$GITHUB_STEP_SUMMARY"
