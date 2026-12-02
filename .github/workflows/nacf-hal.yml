@@ -1,0 +1,58 @@
+name: NACF HAL Intel smoke
+on:
+  pull_request:
+    paths:
+      - tests/nacf_hal.cpp
+      - core/nacf.hpp
+      - tools/hal/**
+      - .github/workflows/nacf-hal.yml
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: macos-15-intel
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build and identify Ventura Intel executable
+        shell: bash
+        run: |
+          mkdir kit
+          clang++ -std=c++17 -O3 -Wall -Wextra -arch x86_64 -mmacosx-version-min=13.0 -Icore tests/nacf_hal.cpp -framework CoreAudio -framework CoreFoundation -o kit/nacf_hal
+          lipo kit/nacf_hal -verify_arch x86_64
+          xcrun vtool -show-build kit/nacf_hal > kit/load-commands.txt
+          grep -Eq '^[[:space:]]*minos 13\.0(\.0)?$' kit/load-commands.txt
+          otool -L kit/nacf_hal > kit/libraries.txt
+          cp tools/hal/Probar-HAL.sh tools/hal/README.txt kit/
+          echo "$GITHUB_SHA" > kit/REVISION.txt
+      - name: Try short IOProc experiment on actual runner device
+        shell: bash
+        run: |
+          status=0
+          kit/nacf_hal > kit/ci-blocks.csv 2> kit/ci-report.txt || status=$?
+          echo "$status" > kit/ci-exit.txt
+          cat kit/ci-report.txt >> "$GITHUB_STEP_SUMMARY"
+          echo "HAL smoke exit $status" >> "$GITHUB_STEP_SUMMARY"
+      - name: Package binary, measurements and checksums
+        shell: bash
+        run: |
+          (cd kit && shasum -a 256 * > SHA256SUMS)
+          tar -czf HAL.tar.gz -C kit .
+          shasum -a 256 HAL.tar.gz | tee HAL.tar.gz.sha256 >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nacf-hal-ventura-intel
+          path: |
+            HAL.tar.gz
+            HAL.tar.gz.sha256
+            tools/hal/README.txt
+          retention-days: 14
+      - name: Classify smoke outcome
+        run: |
+          case "$(cat kit/ci-exit.txt)" in
+            0) echo "Short paired smoke valid" ;;
+            3) echo "Runner device unavailable for requested configuration" ;;
+            *) echo "Invalid instrument smoke"; exit 1 ;;
+          esac
