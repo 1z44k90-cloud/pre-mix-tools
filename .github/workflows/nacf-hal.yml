@@ -11,6 +11,8 @@ permissions:
 jobs:
   package:
     runs-on: macos-15-intel
+    outputs:
+      smoke_exit: ${{ steps.observe.outputs.smoke_exit }}
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -27,12 +29,14 @@ jobs:
           otool -L kit/nacf_hal > kit/libraries.txt
           cp tools/hal/Calificar-HAL.sh tools/hal/Comando-HAL-sostenido.txt kit/
           echo "$GITHUB_SHA" > kit/REVISION.txt
-      - name: Try short IOProc experiment on actual runner device
+      - id: observe
+        name: Try short IOProc experiment on actual runner device
         shell: bash
         run: |
           status=0
           kit/nacf_hal --qualify 44100 64 32 2 > kit/ci-blocks.csv 2> kit/ci-report.txt || status=$?
           echo "$status" > kit/ci-exit.txt
+          echo "smoke_exit=$status" >> "$GITHUB_OUTPUT"
           cat kit/ci-report.txt >> "$GITHUB_STEP_SUMMARY"
           echo "HAL smoke exit $status" >> "$GITHUB_STEP_SUMMARY"
       - name: Package binary, measurements and checksums
@@ -49,10 +53,17 @@ jobs:
             HAL.tar.gz.sha256
             tools/hal/Comando-HAL-sostenido.txt
           retention-days: 14
-      - name: Classify smoke outcome
+  virtual-observation:
+    name: HAL del runner · resultado experimental
+    needs: package
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          STATUS: ${{ needs.package.outputs.smoke_exit }}
         run: |
-          case "$(cat kit/ci-exit.txt)" in
-            0) echo "Short paired smoke valid" ;;
-            3) echo "Runner device unavailable for requested configuration" ;;
-            *) echo "Invalid instrument smoke"; exit 1 ;;
+          echo "Resultado HAL del runner: $STATUS. Evidencia física en Issue 15." >> "$GITHUB_STEP_SUMMARY"
+          case "$STATUS" in
+            0) echo 'PASS del ensayo corto del runner' ;;
+            3) echo '::warning::Configuración no disponible en el runner' ;;
+            *) echo "::error::Observación HAL del runner fallida (código $STATUS). Consultar CSV e informe del paquete."; exit 1 ;;
           esac
