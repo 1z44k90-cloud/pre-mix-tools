@@ -22,10 +22,10 @@ jobs:
           mkdir kit
           clang++ -std=c++17 -O3 -Wall -Wextra -arch x86_64 -mmacosx-version-min=13.0 -Icore tests/nacf_hal.cpp -framework CoreAudio -framework CoreFoundation -o kit/nacf_hal
           lipo kit/nacf_hal -verify_arch x86_64
-          xcrun vtool -show-build kit/nacf_hal > kit/load-commands.txt
+          xcrun vtool -show-build kit/nacf_hal --qualify 44100 64 32 2 > kit/load-commands.txt
           grep -Eq '^[[:space:]]*minos 13\.0(\.0)?$' kit/load-commands.txt
           otool -L kit/nacf_hal > kit/libraries.txt
-          cp tools/hal/Probar-HAL.sh tools/hal/README.txt kit/
+          cp tools/hal/Calificar-HAL.sh tools/hal/Comando-HAL-sostenido.txt kit/
           echo "$GITHUB_SHA" > kit/REVISION.txt
       - name: Try short IOProc experiment on actual runner device
         shell: bash
@@ -43,11 +43,11 @@ jobs:
           shasum -a 256 HAL.tar.gz | tee HAL.tar.gz.sha256 >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: nacf-hal-ventura-intel
+          name: nacf-hal-sostenido-intel
           path: |
             HAL.tar.gz
             HAL.tar.gz.sha256
-            tools/hal/README.txt
+            tools/hal/Comando-HAL-sostenido.txt
           retention-days: 14
       - name: Classify smoke outcome
         run: |
