@@ -12,4 +12,13 @@ if(BUILD_TESTING)
     target_link_libraries(pitch_core_tests PRIVATE pitch_core)
     set_target_properties(pitch_core_tests PROPERTIES CXX_EXTENSIONS OFF)
     add_test(NAME pitch_core.pass_through COMMAND pitch_core_tests)
+
+    add_executable(nacf_parity tests/nacf_test.cpp)
+    target_link_libraries(nacf_parity PRIVATE pitch_core)
+    add_test(NAME pitch_core.nacf_parity COMMAND nacf_parity)
+
+    if(UNIX)
+        add_executable(nacf_benchmark tests/nacf_benchmark.cpp)
+        target_link_libraries(nacf_benchmark PRIVATE pitch_core)
+    endif()
 endif()

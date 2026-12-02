@@ -1,0 +1,13 @@
+cd ~/Downloads && (
+  set -e
+  dir=$(mktemp -d ./nacf-hal-XXXXXX)
+  if [ -f nacf-hal-sostenido-intel.zip ]; then
+    unzip -q nacf-hal-sostenido-intel.zip -d "$dir"
+  else
+    cp nacf-hal-sostenido-intel/HAL.tar.gz nacf-hal-sostenido-intel/HAL.tar.gz.sha256 "$dir/"
+  fi
+  cd "$dir"
+  shasum -a 256 -c HAL.tar.gz.sha256
+  tar -xzf HAL.tar.gz
+  bash Calificar-HAL.sh
+)

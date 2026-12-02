@@ -1,13 +1,13 @@
 project: pre-mix-tools
 version: 0.1.0
-phase: f0_research
-status: TESTING
+phase: pitch_tonal_monitor
+status: IMPLEMENTING_MONITOR
 repository: https://github.com/1z44k90-cloud/pre-mix-tools
 branch: main
 foundation: 2026a15581b0414cf150dab8735f0d18b6dce750
 verified_tree: 78312e1d0a946d341ea8ee36b5af15888ecf45f0
 history: "Original commit is an ancestor of main"
-active_issue: 4
+active_issue: 18
 issues: {recovery_ci: 1, intel_build: 2, orchestration: 3, research: 4}
 responsible: Project Manager
 tests: {portable_gcc: PASS, daw_fl_vst3: MANUAL_PASS, daw_logic_au: MANUAL_PASS, daw_live_vst3: DEFERRED_NOT_TESTED}
@@ -18,7 +18,7 @@ portable_ci: PASS
 intel_core_ci: PASS
 build_pr: 7
 host_qa_issue: 8
-next_action: "Issue #4: iniciar evaluación de viabilidad del híbrido de baja complejidad en laboratorio contra NACF congelada. Aplicar las puertas de F0.md para paridad C++ y tiempo real."
+next_action: "Issue 18: integrate read-only NACF32 monitor, validate VST3 and AUv2, then review real voice in both hosts."
 recovery: "Read AGENTS.md, run tools/bootstrap.py, inspect issues and PRs before selecting work."
 checkpoint:
   issue: 2
@@ -79,3 +79,43 @@ hybrid_h1_checkpoint:
   measurements: benchmarks/f0/h1_results.json
   decision: REJECT_H1_SECONDARY_GATES
   next: "Issue 15: golden vectors for independent NACF32 C++ parity."
+
+nacf_cpp_checkpoint:
+  issue: 15
+  branch: dsp/nacf-cpp17
+  frozen_oracle: 0cb28c33b340d042c0742f85ed5e947e95172c56
+  core: core/nacf.hpp
+  parity: "GCC 14 Release and UBSan PASS. 190 unique oracle frames x 4 partitions; zero voicing or timestamp mismatches; max 1.154e-12 cent, confidence delta < 4.45e-16; zero observed new/new[]."
+  performance: "Compare Intel CI summary (--offline, macOS 15 Intel target 13.0) with actual Intel Ventura paced run. Neither Linux smoke nor accelerated CI satisfies the Ventura wall-clock gate."
+  next: "Verify PR CI and capture 600 s paced per configuration on Ventura Intel; then integrate read-only monitoring in PITCH VST3 and AUv2 with real recorded voices."
+
+nacf_timing_diagnostic:
+  owner_revision: f3f425fe8f66819d800c29cba663e32676293632
+  owner_audit: https://github.com/1z44k90-cloud/pre-mix-tools/issues/15#issuecomment-7334665711
+  result: FAIL_4_OF_12_CONFIGURATIONS
+  record: docs/research/NACF_TIMING_DIAGNOSTIC.md
+  retest: "44100/64/32, 48000/64/32, 48000/64/24, 48000/128/24; 600 seconds each on AC."
+  interpretation: "Wall processing may include preemption. CPU, release lateness and backlog must be measured before attributing failures."
+
+hal_sustained:
+  physical_smoke: PASS_INSTRUMENT_ONLY
+  audit: https://github.com/1z44k90-cloud/pre-mix-tools/issues/15#issuecomment-7336092261
+  preregistration: f9addf9c3960fd26b3a382fb2d14d3ea53245143
+  primary: "Built-in Output on Ventura Intel, 44100/64/32, ABBA with 600 continuous seconds per segment"
+  state: NACF32_MIXED_PROTOCOL_ACCEPTED
+  sustained_audit: https://github.com/1z44k90-cloud/pre-mix-tools/issues/15#issuecomment-7337185663
+  sustained_callbacks: 1653759
+  worst_callback_p99_us: 219.448
+  verified_restoration: "44100/512"
+  coverage_protocol_commit: 90fdcef8688258a2676231cb1a1ee1d1668bfafe
+  owner_script: tools/hal/Cobertura-48k.sh
+  pinned_owner_artifact: 15575340383
+  production_pending: []
+  production_evidence: "6/6 favorable per preregistration: 44100/64 and 48000/64 physical HAL; four other settings conventional."
+  audit_48k: https://github.com/1z44k90-cloud/pre-mix-tools/issues/15#issuecomment-7356729238
+  physical_48k_callbacks: 1800005
+  physical_48k_callback_p99_us: 224.456
+  virtual_observation: FAIL
+  experimental_short_only: ["48000/64/24", "48000/128/24"]
+  historical_sleep_until: FAIL
+  downstream: "Issue 18 depends on Issue 15 coverage and performance review."
