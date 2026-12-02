@@ -2,8 +2,8 @@
 
 #define PLUG_NAME "PITCH"
 #define PLUG_MFR "PRE-MIX TOOLS"
-#define PLUG_VERSION_HEX 0x00000100
-#define PLUG_VERSION_STR "0.1.0"
+#define PLUG_VERSION_HEX 0x00000200
+#define PLUG_VERSION_STR "0.2.0"
 #define PLUG_UNIQUE_ID 'Ptch'
 #define PLUG_MFR_ID 'Pmxt'
 #define PLUG_URL_STR ""
@@ -22,7 +22,7 @@
 #define PLUG_DOES_MIDI_OUT 0
 #define PLUG_DOES_MPE 0
 #define PLUG_DOES_STATE_CHUNKS 0
-#define PLUG_HAS_UI 0
+#define PLUG_HAS_UI 1
 #define PLUG_HOST_RESIZE 0
 #define PLUG_WIDTH 500
 #define PLUG_HEIGHT 300
@@ -37,3 +37,4 @@
 #define AUV2_VIEW_CLASS_STR "PitchPlugin_View"
 
 #define VST3_SUBCATEGORY "Fx"
+
