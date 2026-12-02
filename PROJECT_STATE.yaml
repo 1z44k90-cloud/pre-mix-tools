@@ -18,7 +18,7 @@ portable_ci: PASS
 intel_core_ci: PASS
 build_pr: 7
 host_qa_issue: 8
-next_action: "Issue 15: four focused AC-powered timing diagnostics; Issue 18 remains gated."
+next_action: "Issue 15: physical HAL short ABBA preflight, then sustained 44100/64/32 only if successful; archive paired traces and verified device restoration."
 recovery: "Read AGENTS.md, run tools/bootstrap.py, inspect issues and PRs before selecting work."
 checkpoint:
   issue: 2
@@ -96,3 +96,12 @@ nacf_timing_diagnostic:
   record: docs/research/NACF_TIMING_DIAGNOSTIC.md
   retest: "44100/64/32, 48000/64/32, 48000/64/24, 48000/128/24; 600 seconds each on AC."
   interpretation: "Wall processing may include preemption. CPU, release lateness and backlog must be measured before attributing failures."
+
+hal_sustained:
+  physical_smoke: PASS_INSTRUMENT_ONLY
+  audit: https://github.com/1z44k90-cloud/pre-mix-tools/issues/15#issuecomment-7336092261
+  preregistration: f9addf9c3960fd26b3a382fb2d14d3ea53245143
+  primary: "Built-in Output on Ventura Intel, 44100/64/32, ABBA with 600 continuous seconds per segment"
+  state: AWAITING_PHYSICAL_QUALIFICATION
+  historical_sleep_until: FAIL
+  downstream: "Issue 18 depends on Issue 15 coverage and performance review."
