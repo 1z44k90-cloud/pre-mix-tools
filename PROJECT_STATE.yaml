@@ -31,7 +31,8 @@ monitor_qa_020:
   fl_objective_host_measurements: UNMEASURED
   vst3_validator: AUTOMATED_PASS
   kit: docs/qa/objetiva/PITCH-QA-0.2.0.zip
-  correction_control: "lab/correction-control-c1 at main, no experiment committed; resume after gate."
+  correction_control: "Independent C1 measured at 17e6dcc6e632fb026aac39d56110e0b59b284e4b on lab/correction-control-c1. Both policies failed glide gate. See issue 4 comment 7364026110."
+  fl_automation: "Issue 18 comment 7363993550. Actual host and synchronized observation unavailable. No further manual FL QA during this stage."
 recovery: "Read AGENTS.md, run tools/bootstrap.py, inspect issues and PRs before selecting work."
 checkpoint:
   issue: 2
