@@ -1,0 +1,379 @@
+{
+  "ablation": {
+    "44100": {
+      "tracks": {
+        "current": {
+          "input_error_rms_ct": 0.0,
+          "instant": {
+            "hold_mae": 7.460698725481052e-14,
+            "vibrato_fraction": 0.31145512290087823,
+            "glide_rms": 32.049055493829776,
+            "settled_ms": 1.9954648526077097,
+            "max_step_ct": 98.00000000000014,
+            "target_switches_glide": 2,
+            "staircase_error_rms": 7.503037552484989
+          },
+          "center80": {
+            "hold_mae": 7.460698725481052e-14,
+            "vibrato_fraction": 0.9863222470444868,
+            "glide_rms": 32.446486768438085,
+            "settled_ms": 41.99546485260771,
+            "max_step_ct": 98.0340430359945,
+            "target_switches_glide": 2,
+            "staircase_error_rms": 43.060441667766185
+          }
+        },
+        "midpoint": {
+          "input_error_rms_ct": 3.201814058956933,
+          "instant": {
+            "hold_mae": 7.460698725481052e-14,
+            "vibrato_fraction": 0.7941399369056433,
+            "glide_rms": 32.356839861599134,
+            "settled_ms": 21.99546485260771,
+            "max_step_ct": 98.0,
+            "target_switches_glide": 2,
+            "staircase_error_rms": 24.34535562015271
+          },
+          "center80": {
+            "hold_mae": 7.460698725481052e-14,
+            "vibrato_fraction": 1.164980664430432,
+            "glide_rms": 32.15677453161437,
+            "settled_ms": 71.99546485260771,
+            "max_step_ct": 98.03786795326678,
+            "target_switches_glide": 2,
+            "staircase_error_rms": 44.655688400712684
+          }
+        },
+        "nacf": {
+          "input_error_rms_ct": 3.205063145264224,
+          "instant": {
+            "hold_mae": 0.016737897995466492,
+            "vibrato_fraction": 0.7862980470637836,
+            "glide_rms": 32.35866536998179,
+            "settled_ms": 31.99546485260771,
+            "max_step_ct": 98.0697654584335,
+            "target_switches_glide": 2,
+            "staircase_error_rms": 24.35008718872565
+          },
+          "center80": {
+            "hold_mae": 0.016348144818075915,
+            "vibrato_fraction": 1.157599260169341,
+            "glide_rms": 32.156342314211656,
+            "settled_ms": 71.99546485260771,
+            "max_step_ct": 98.03647576317952,
+            "target_switches_glide": 2,
+            "staircase_error_rms": 44.65539912597896
+          }
+        }
+      },
+      "command_contrasts_ct": {
+        "current_vs_midpoint_instant": 23.347120251176825,
+        "midpoint_vs_nacf_instant": 0.03822237361160624,
+        "current_vs_nacf_instant": 23.352021708046305,
+        "current_vs_midpoint_center80": 16.661272807137976,
+        "midpoint_vs_nacf_center80": 0.007096121510132209,
+        "current_vs_nacf_center80": 16.66100903157383,
+        "ideal_sample_vs_held_instant": 7.503037552484989,
+        "ideal_sample_glide_rms": 31.922829743328094,
+        "ideal_current_instant_vs_center80": 42.785787394800096,
+        "unity_glide_rms": 0.0
+      }
+    },
+    "48000": {
+      "tracks": {
+        "current": {
+          "input_error_rms_ct": 0.0,
+          "instant": {
+            "hold_mae": 7.460698725481052e-14,
+            "vibrato_fraction": 0.31146106921166267,
+            "glide_rms": 32.048969498761416,
+            "settled_ms": 2.0,
+            "max_step_ct": 98.0,
+            "target_switches_glide": 2,
+            "staircase_error_rms": 7.511380447484468
+          },
+          "center80": {
+            "hold_mae": 7.460698725481052e-14,
+            "vibrato_fraction": 0.986297739335053,
+            "glide_rms": 32.4465394453687,
+            "settled_ms": 42.0,
+            "max_step_ct": 98.03404178625615,
+            "target_switches_glide": 2,
+            "staircase_error_rms": 43.06148410643003
+          }
+        },
+        "midpoint": {
+          "input_error_rms_ct": 3.1999999999999846,
+          "instant": {
+            "hold_mae": 7.460698725481052e-14,
+            "vibrato_fraction": 0.7938873448433365,
+            "glide_rms": 32.35669163483169,
+            "settled_ms": 22.0,
+            "max_step_ct": 98.00000000000006,
+            "target_switches_glide": 2,
+            "staircase_error_rms": 24.34793191644422
+          },
+          "center80": {
+            "hold_mae": 7.460698725481052e-14,
+            "vibrato_fraction": 1.1648751468198484,
+            "glide_rms": 32.15694256525222,
+            "settled_ms": 72.0,
+            "max_step_ct": 98.037865897054,
+            "target_switches_glide": 2,
+            "staircase_error_rms": 44.656893895723
+          }
+        },
+        "nacf": {
+          "input_error_rms_ct": 3.20578946001358,
+          "instant": {
+            "hold_mae": 0.012607811642714394,
+            "vibrato_fraction": 0.7867376717077945,
+            "glide_rms": 32.360769565504334,
+            "settled_ms": 32.0,
+            "max_step_ct": 98.07074816131856,
+            "target_switches_glide": 2,
+            "staircase_error_rms": 24.35484097537051
+          },
+          "center80": {
+            "hold_mae": 0.012268834778740094,
+            "vibrato_fraction": 1.157572249188226,
+            "glide_rms": 32.15605701086602,
+            "settled_ms": 72.0,
+            "max_step_ct": 98.03586830471215,
+            "target_switches_glide": 2,
+            "staircase_error_rms": 44.65627063541921
+          }
+        }
+      },
+      "command_contrasts_ct": {
+        "current_vs_midpoint_instant": 23.347315538561197,
+        "midpoint_vs_nacf_instant": 0.03458539167963226,
+        "current_vs_nacf_instant": 23.35394600961812,
+        "current_vs_midpoint_center80": 16.66123975871902,
+        "midpoint_vs_nacf_center80": 0.007005231648764177,
+        "current_vs_nacf_center80": 16.66133776178325,
+        "ideal_sample_vs_held_instant": 7.511380447484468,
+        "ideal_sample_glide_rms": 31.92280500025013,
+        "ideal_current_instant_vs_center80": 42.785781610677205,
+        "unity_glide_rms": 0.0
+      }
+    }
+  },
+  "trigger": true,
+  "reserved": {
+    "44100": {
+      "instant": {
+        "metrics": {
+          "hold_mae": 0.0024316976998541686,
+          "vibrato_fraction": 0.854196275361974,
+          "glide_rms": 27.20120476164076,
+          "settled_ms": 31.99546485260771
+        },
+        "protected_fraction": {
+          "hold": 0.0,
+          "vibrato": 0.0,
+          "glide": 0.0,
+          "after_step": 0.0,
+          "noise": 0.0,
+          "silence": 0.0
+        },
+        "openings": {
+          "hold": 0,
+          "vibrato": 0,
+          "glide": 0,
+          "after_step": 0,
+          "noise": 0,
+          "silence": 0
+        },
+        "gates": {
+          "hold": true,
+          "vibrato": true,
+          "glide": false,
+          "release": true,
+          "finite": true,
+          "unvoiced": true,
+          "quiet": true,
+          "no_false_open": true
+        },
+        "pass_all": false
+      },
+      "center80": {
+        "metrics": {
+          "hold_mae": 0.00931467539508849,
+          "vibrato_fraction": 1.1646190418034819,
+          "glide_rms": 31.016847752148035,
+          "settled_ms": 31.99546485260771
+        },
+        "protected_fraction": {
+          "hold": 0.0,
+          "vibrato": 0.0,
+          "glide": 0.0,
+          "after_step": 0.0,
+          "noise": 0.0,
+          "silence": 0.0
+        },
+        "openings": {
+          "hold": 0,
+          "vibrato": 0,
+          "glide": 0,
+          "after_step": 0,
+          "noise": 0,
+          "silence": 0
+        },
+        "gates": {
+          "hold": true,
+          "vibrato": true,
+          "glide": false,
+          "release": true,
+          "finite": true,
+          "unvoiced": true,
+          "quiet": true,
+          "no_false_open": true
+        },
+        "pass_all": false
+      },
+      "protected80": {
+        "metrics": {
+          "hold_mae": 0.00931467539508849,
+          "vibrato_fraction": 1.1646190418034819,
+          "glide_rms": 0.0,
+          "settled_ms": 31.99546485260771
+        },
+        "protected_fraction": {
+          "hold": 0.0,
+          "vibrato": 0.0,
+          "glide": 1.0,
+          "after_step": 0.0,
+          "noise": 0.0,
+          "silence": 0.0
+        },
+        "openings": {
+          "hold": 0,
+          "vibrato": 0,
+          "glide": 0,
+          "after_step": 0,
+          "noise": 0,
+          "silence": 0
+        },
+        "gates": {
+          "hold": true,
+          "vibrato": true,
+          "glide": true,
+          "release": true,
+          "finite": true,
+          "unvoiced": true,
+          "quiet": true,
+          "no_false_open": true
+        },
+        "pass_all": true
+      }
+    },
+    "48000": {
+      "instant": {
+        "metrics": {
+          "hold_mae": 0.003039075925962627,
+          "vibrato_fraction": 0.854122675656291,
+          "glide_rms": 27.20324152701829,
+          "settled_ms": 32.0
+        },
+        "protected_fraction": {
+          "hold": 0.0,
+          "vibrato": 0.0,
+          "glide": 0.0,
+          "after_step": 0.0,
+          "noise": 0.0,
+          "silence": 0.0
+        },
+        "openings": {
+          "hold": 0,
+          "vibrato": 0,
+          "glide": 0,
+          "after_step": 0,
+          "noise": 0,
+          "silence": 0
+        },
+        "gates": {
+          "hold": true,
+          "vibrato": true,
+          "glide": false,
+          "release": true,
+          "finite": true,
+          "unvoiced": true,
+          "quiet": true,
+          "no_false_open": true
+        },
+        "pass_all": false
+      },
+      "center80": {
+        "metrics": {
+          "hold_mae": 0.011822211912995663,
+          "vibrato_fraction": 1.1645984050941354,
+          "glide_rms": 31.017151073117216,
+          "settled_ms": 32.0
+        },
+        "protected_fraction": {
+          "hold": 0.0,
+          "vibrato": 0.0,
+          "glide": 0.0,
+          "after_step": 0.0,
+          "noise": 0.0,
+          "silence": 0.0
+        },
+        "openings": {
+          "hold": 0,
+          "vibrato": 0,
+          "glide": 0,
+          "after_step": 0,
+          "noise": 0,
+          "silence": 0
+        },
+        "gates": {
+          "hold": true,
+          "vibrato": true,
+          "glide": false,
+          "release": true,
+          "finite": true,
+          "unvoiced": true,
+          "quiet": true,
+          "no_false_open": true
+        },
+        "pass_all": false
+      },
+      "protected80": {
+        "metrics": {
+          "hold_mae": 0.011822211912995663,
+          "vibrato_fraction": 1.1645984050941354,
+          "glide_rms": 0.0,
+          "settled_ms": 32.0
+        },
+        "protected_fraction": {
+          "hold": 0.0,
+          "vibrato": 0.0,
+          "glide": 1.0,
+          "after_step": 0.0,
+          "noise": 0.0,
+          "silence": 0.0
+        },
+        "openings": {
+          "hold": 0,
+          "vibrato": 0,
+          "glide": 0,
+          "after_step": 0,
+          "noise": 0,
+          "silence": 0
+        },
+        "gates": {
+          "hold": true,
+          "vibrato": true,
+          "glide": true,
+          "release": true,
+          "finite": true,
+          "unvoiced": true,
+          "quiet": true,
+          "no_false_open": true
+        },
+        "pass_all": true
+      }
+    }
+  }
+}
