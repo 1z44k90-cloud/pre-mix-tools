@@ -11,8 +11,12 @@ def shift(x, cents, fs, span):
     ratio = 2 ** (np.broadcast_to(cents, x.shape) / 1200)
     if np.all(ratio == 1):
         return x.copy()
+    return render_delays(x,ratio,np.broadcast_to(span,x.shape))
+
+
+def render_delays(x, ratio, span):
     # Sample n uses past commands up to n-1. Negative positions have zero history.
-    phase = np.r_[0., np.cumsum((1-ratio[:-1])/span)] % 1
+    phase = np.r_[0., np.cumsum((1-ratio[:-1])/span[:-1])] % 1
     n = np.arange(len(x))
     out = np.zeros_like(x)
     for offset in (0., .5):

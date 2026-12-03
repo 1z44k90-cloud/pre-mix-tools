@@ -1,0 +1,86 @@
+{
+  "44100": {
+    "chromatic": {
+      "error_ct": 0.00573536514424756,
+      "rms_span_db": 0.0003746456250066643,
+      "first_voiced_after_onset_ms": 11.99546485260771,
+      "onset_difference_peak": 0.9942896363877136,
+      "identity": false,
+      "passed": true
+    },
+    "half": {
+      "error_ct": 0.002728115024981723,
+      "rms_span_db": 0.15405790447933398,
+      "first_voiced_after_onset_ms": 11.99546485260771,
+      "onset_difference_peak": 0.9765867346500148,
+      "identity": false,
+      "passed": true
+    },
+    "tolerance": {
+      "error_ct": 8.46852485741294e-05,
+      "rms_span_db": 0.054157437549275045,
+      "first_voiced_after_onset_ms": 11.99546485260771,
+      "onset_difference_peak": 0.0,
+      "identity": true,
+      "passed": true
+    },
+    "diatonic": {
+      "error_ct": 0.0032280418865911088,
+      "rms_span_db": 0.3189916544764735,
+      "first_voiced_after_onset_ms": 11.99546485260771,
+      "onset_difference_peak": 0.9966528219521331,
+      "identity": false,
+      "passed": true
+    },
+    "dry": {
+      "error_ct": 0.00011501691271565873,
+      "rms_span_db": 0.2689395915441004,
+      "first_voiced_after_onset_ms": 11.99546485260771,
+      "onset_difference_peak": 0.0,
+      "identity": true,
+      "passed": true
+    }
+  },
+  "48000": {
+    "chromatic": {
+      "error_ct": -0.004240229658290066,
+      "rms_span_db": 0.0023460614315062855,
+      "first_voiced_after_onset_ms": 12.0,
+      "onset_difference_peak": 0.9949641357144501,
+      "identity": false,
+      "passed": true
+    },
+    "half": {
+      "error_ct": -0.002045071991181464,
+      "rms_span_db": 0.1572784655090267,
+      "first_voiced_after_onset_ms": 12.0,
+      "onset_difference_peak": 0.9750530476555632,
+      "identity": false,
+      "passed": true
+    },
+    "tolerance": {
+      "error_ct": 8.468541310210659e-05,
+      "rms_span_db": 0.05411315619707224,
+      "first_voiced_after_onset_ms": 12.0,
+      "onset_difference_peak": 0.0,
+      "identity": true,
+      "passed": true
+    },
+    "diatonic": {
+      "error_ct": 0.0005735856600128261,
+      "rms_span_db": 0.3191568548025785,
+      "first_voiced_after_onset_ms": 12.0,
+      "onset_difference_peak": 0.9961792395000824,
+      "identity": false,
+      "passed": true
+    },
+    "dry": {
+      "error_ct": 0.00011501727175567742,
+      "rms_span_db": 0.2689533553053831,
+      "first_voiced_after_onset_ms": 12.0,
+      "onset_difference_peak": 0.0,
+      "identity": true,
+      "passed": true
+    }
+  }
+}
