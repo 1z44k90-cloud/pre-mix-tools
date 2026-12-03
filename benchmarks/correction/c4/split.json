@@ -1,0 +1,20 @@
+{
+  "c3": "archived_evaluation_never_tune",
+  "development": {
+    "seed": 15731,
+    "families": [
+      "piecewise linear two-stage glides",
+      "sinusoidal vibrato with frequency drift",
+      "step followed by decaying tuning error"
+    ]
+  },
+  "evaluation": {
+    "seed": 60439,
+    "families": [
+      "sigmoid glides mixed with held notes",
+      "skewed vibrato with amplitude ramp",
+      "interrupted glide followed by a discrete jump"
+    ]
+  },
+  "release_rule": "Freeze candidate, generator, case counts and acceptance metrics in a remote preregistration before inspecting evaluation outputs."
+}
