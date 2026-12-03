@@ -1,0 +1,138 @@
+{
+  "44100": {
+    "A": {
+      "max_read_delay_ms": 20.045351473922903,
+      "cases": {
+        "unidad": {
+          "finite": true,
+          "same_length": true,
+          "identity": true,
+          "pass": true
+        },
+        "menos100": {
+          "finite": true,
+          "same_length": true,
+          "error_ct": 9.331839136060596,
+          "rms_span_db": 3.6760789894351458,
+          "first_impulse_ms": 0.06802721088435375,
+          "pass": false
+        },
+        "mas100": {
+          "finite": true,
+          "same_length": true,
+          "error_ct": -8.857595230197916,
+          "rms_span_db": 3.6874699101692787,
+          "first_impulse_ms": 9.501133786848072,
+          "pass": false
+        },
+        "rampa": {
+          "finite": true,
+          "same_length": true,
+          "ramp_rms_ct": 3.1249630322554856,
+          "pass": true
+        }
+      }
+    },
+    "B": {
+      "max_read_delay_ms": 18.227169655741086,
+      "cases": {
+        "unidad": {
+          "finite": true,
+          "same_length": true,
+          "identity": true,
+          "pass": true
+        },
+        "menos100": {
+          "finite": true,
+          "same_length": true,
+          "error_ct": 5.799375430848907e-05,
+          "rms_span_db": 0.3808107902327418,
+          "first_impulse_ms": 0.06802721088435375,
+          "pass": true
+        },
+        "mas100": {
+          "finite": true,
+          "same_length": true,
+          "error_ct": -0.00010068355929833586,
+          "rms_span_db": 0.3463721993023938,
+          "first_impulse_ms": 8.639455782312925,
+          "pass": true
+        },
+        "rampa": {
+          "finite": true,
+          "same_length": true,
+          "ramp_rms_ct": 0.005952915343461435,
+          "pass": true
+        }
+      }
+    }
+  },
+  "48000": {
+    "A": {
+      "max_read_delay_ms": 20.041666666666668,
+      "cases": {
+        "unidad": {
+          "finite": true,
+          "same_length": true,
+          "identity": true,
+          "pass": true
+        },
+        "menos100": {
+          "finite": true,
+          "same_length": true,
+          "error_ct": 9.331800998752646,
+          "rms_span_db": 3.6761367543952037,
+          "first_impulse_ms": 0.0625,
+          "pass": false
+        },
+        "mas100": {
+          "finite": true,
+          "same_length": true,
+          "error_ct": -8.857591026522996,
+          "rms_span_db": 3.6858660572353976,
+          "first_impulse_ms": 9.479166666666666,
+          "pass": false
+        },
+        "rampa": {
+          "finite": true,
+          "same_length": true,
+          "ramp_rms_ct": 3.1201055468449064,
+          "pass": true
+        }
+      }
+    },
+    "B": {
+      "max_read_delay_ms": 18.223484848484848,
+      "cases": {
+        "unidad": {
+          "finite": true,
+          "same_length": true,
+          "identity": true,
+          "pass": true
+        },
+        "menos100": {
+          "finite": true,
+          "same_length": true,
+          "error_ct": 0.0003079821419818926,
+          "rms_span_db": 0.38177059647628475,
+          "first_impulse_ms": 0.0625,
+          "pass": true
+        },
+        "mas100": {
+          "finite": true,
+          "same_length": true,
+          "error_ct": -9.9086149693704e-05,
+          "rms_span_db": 0.34634108096866356,
+          "first_impulse_ms": 8.625,
+          "pass": true
+        },
+        "rampa": {
+          "finite": true,
+          "same_length": true,
+          "ramp_rms_ct": 0.0030929339076296893,
+          "pass": true
+        }
+      }
+    }
+  }
+}
