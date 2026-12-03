@@ -1,0 +1,139 @@
+{
+  "31": {
+    "original": {
+      "quiet_samples": 135080,
+      "residual_dbfs": -42.011873465730545,
+      "quiet_wet_samples": 12216,
+      "residual_energy_outside_20ms_pct": 70.14963039889807,
+      "residual_energy_gate_off_pct": 0.0,
+      "peak_first_difference_fs": 0.6399717573720441,
+      "f2_p95_pct": 42.32632423443365,
+      "f2_frames": 185,
+      "intensity_frames": 104,
+      "intensity_error_med_ct_half_full": [
+        10.264655925893035,
+        18.28063558406992
+      ],
+      "signed_motion_med_ct_half_full": [
+        5.892361675814213,
+        13.327283128026624
+      ]
+    },
+    "aligned": {
+      "quiet_samples": 135080,
+      "residual_dbfs": -41.23327286850692,
+      "quiet_wet_samples": 12216,
+      "residual_energy_outside_20ms_pct": 52.91653895047949,
+      "residual_energy_gate_off_pct": 0.0,
+      "peak_first_difference_fs": 0.4370007583318589,
+      "f2_p95_pct": 3.4489603810889697,
+      "f2_frames": 186,
+      "intensity_frames": 105,
+      "intensity_error_med_ct_half_full": [
+        7.482116370794412,
+        15.624276297554458
+      ],
+      "signed_motion_med_ct_half_full": [
+        7.086292829844546,
+        13.99899528706001
+      ]
+    },
+    "fade": {
+      "quiet_samples": 135080,
+      "residual_dbfs": -39.87324354949925,
+      "quiet_wet_samples": 12216,
+      "residual_energy_outside_20ms_pct": 38.68908860034506,
+      "residual_energy_gate_off_pct": 35.46730830492978,
+      "peak_first_difference_fs": 0.16693115234375,
+      "f2_p95_pct": 3.589065329493293,
+      "f2_frames": 188,
+      "intensity_frames": 105,
+      "intensity_error_med_ct_half_full": [
+        7.239578304480812,
+        15.624276297554843
+      ],
+      "signed_motion_med_ct_half_full": [
+        7.086292829844546,
+        13.99899528706001
+      ]
+    },
+    "controls": {
+      "fade_intervals": 81,
+      "fade_energy_p5_db": -3.976842198295164,
+      "aligned_hard_switch_term_max_fs": 0.4353222915349839,
+      "fade_switch_term_max_fs": 0.0017127204824729954,
+      "unity_aligned_peak_error": 0.0,
+      "oracle_quiet_peak_error": 0.0,
+      "measured_quiet_gate_on_duration_ms": 277.00680272108843
+    }
+  },
+  "25": {
+    "original": {
+      "quiet_samples": 140800,
+      "residual_dbfs": -51.856393262334194,
+      "quiet_wet_samples": 19864,
+      "residual_energy_outside_20ms_pct": 99.0321946025924,
+      "residual_energy_gate_off_pct": 0.0,
+      "peak_first_difference_fs": 0.1503619502912969,
+      "f2_p95_pct": 65.23162266677241,
+      "f2_frames": 268,
+      "intensity_frames": 134,
+      "intensity_error_med_ct_half_full": [
+        8.856356150958643,
+        17.370369594160685
+      ],
+      "signed_motion_med_ct_half_full": [
+        5.637287607917271,
+        10.951000053311859
+      ]
+    },
+    "aligned": {
+      "quiet_samples": 140800,
+      "residual_dbfs": -51.45394455026359,
+      "quiet_wet_samples": 19864,
+      "residual_energy_outside_20ms_pct": 98.78754236335399,
+      "residual_energy_gate_off_pct": 0.0,
+      "peak_first_difference_fs": 0.18209316412137477,
+      "f2_p95_pct": 61.107286071180376,
+      "f2_frames": 270,
+      "intensity_frames": 134,
+      "intensity_error_med_ct_half_full": [
+        9.052048052347866,
+        17.595486436170944
+      ],
+      "signed_motion_med_ct_half_full": [
+        4.748062724011837,
+        9.774017842855542
+      ]
+    },
+    "fade": {
+      "quiet_samples": 140800,
+      "residual_dbfs": -51.40942827424674,
+      "quiet_wet_samples": 19864,
+      "residual_energy_outside_20ms_pct": 97.780117224449,
+      "residual_energy_gate_off_pct": 1.2962734228857036,
+      "peak_first_difference_fs": 0.0419657440541128,
+      "f2_p95_pct": 61.107286071180376,
+      "f2_frames": 270,
+      "intensity_frames": 134,
+      "intensity_error_med_ct_half_full": [
+        9.052048052347866,
+        17.595486436171132
+      ],
+      "signed_motion_med_ct_half_full": [
+        4.748062724011837,
+        9.774017842855738
+      ]
+    },
+    "controls": {
+      "fade_intervals": 42,
+      "fade_energy_p5_db": -3.2493531548743197,
+      "aligned_hard_switch_term_max_fs": 0.17650844732449977,
+      "fade_switch_term_max_fs": 0.00048081487656859997,
+      "unity_aligned_peak_error": 0.0,
+      "oracle_quiet_peak_error": 0.0,
+      "measured_quiet_gate_on_duration_ms": 450.4308390022676
+    },
+    "excerpt_source_start_sample": 66270
+  }
+}
