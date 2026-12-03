@@ -1,0 +1,15 @@
+# P5 · Retrospectiva de las dos tomas difíciles
+
+Los controles A reproducen el residual histórico de P4 con diferencia inferior a 1e-8 dB. Parámetros de P5 congelados, sin selección ni ensayo independiente. Prerregistro fa74a9ade072855a71e135a3bc346706d7f33003. Cada celda indica residual dBFS / órdenes elegibles omitidas en ms (%).
+| Toma | A, P2 | B, periodicidad ≥0.85 | C, dos cuadros |
+|---|---|---|---|
+|31|−42.01 / 0|−43.04 / 147.8 (2.86%)|−43.15 / 324.8 (6.30%)|
+|25|−51.86 / 0|−51.91 / 45.7 (0.74%)|−51.92 / 114.6 (1.85%)|
+
+Ninguna alcanza −60 dBFS. C supera el límite de omisión del 5% en 31. Respecto a B exige otros 177 y 69 ms de bypass a cambio de 0.11 y 0.008 dB. Conservar A como referencia; ninguna nueva habilitación se justifica para producto. Intensidad plena: error mediano 18.26 y 17.20 ct en los cuadros comunes de las tres variantes, límite 10 ct. F2 p95 A/B/C: 42.33/42.33/35.49% y 65.23/65.23/66.18%, límite 10%. El JSON detalla intensidad media, cobertura y área de orden omitida. Las máscaras comunes de intensidad solo incluyen las variantes comparadas aquí.
+
+**Diagnóstico de F2 en toma 1**. El único render reconstruido para esta atribución fue C a intensidad plena. Los 769 pares reproducen el 59.2843% histórico. Un retardo puro de 604 muestras, elegido por la geometría central mediana del lector activo, produjo 47.12% p95 al comparar con el seco en tiempos sin compensar. La compensación restituye el PCM exacto. En 6/39 cuadros de la cola húmeda existe otro polo a ≤10% del segundo polo seco, señal de ambigüedad de ordinal. La distancia mediana de envolvente centrada fue 1.82 dB en la cola y 1.59 dB en todos los pares. Se observan diferencias espectrales en los cuadros comparados; alineación y estimación contribuyen a la sensibilidad de la medida. El control de retardo fijo no reproduce el retardo variable de dos cabezas. Los percentiles no son aditivos y no permiten atribuir al shifter el porcentaje restante ni medir un cambio físico de resonancia.
+
+**Siguiente unidad**. Aislar el lector con vocales de resonancias conocidas (reutilizar estímulo P1), órdenes impuestas y controles seco, retardo puro, lector a unidad y lector transponiendo. Registrar posiciones y pesos reales de lectura, contrastar LPC ordinal con seguimiento de resonancias y envolvente respecto a la verdad conocida. Corroborar en los eventos de voz archivados antes de decidir si procede comparar PSOLA por marcas o compensación espectral ya documentadas en la matriz Product Lab. Sin nuevo shifter ni ajuste de NACF en este ensayo.
+
+**Reproducción**. Mismo adaptador compilado, corpus autorizado vocadito v3 y dependencias de P5. Extraer WAV/F0 de 31, 25 y 1. Ejecutar `OPENBLAS_NUM_THREADS=1 python benchmarks/product/p5/retrospective.py /ruta/frames /ruta/vocadito retrospective.json`. La CLI original de P5 conserva sus valores por defecto. El JSON incluye los 39 eventos con tiempo y polos para inspección.

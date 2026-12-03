@@ -18,9 +18,9 @@ import correct
 FS = voice.FS
 
 
-def trial(exe, src):
-    wav = src/'Audio/vocadito_1.wav'
-    csv = src/'Annotations/F0/vocadito_1_f0.csv'
+def trial(exe, src, clip=1, include_held=True):
+    wav = src/f'Audio/vocadito_{clip}.wav'
+    csv = src/f'Annotations/F0/vocadito_{clip}_f0.csv'
     fs, pcm = wavfile.read(wav)
     if fs != FS or pcm.dtype != np.int16 or pcm.ndim != 1:
         raise ValueError('Outside preregistered format')
@@ -59,8 +59,10 @@ def trial(exe, src):
         shift = abs(1200*np.log2(ratio))
         eligible = voiced & (shift>=8)
         wet = render(x,ratio,span)
-        for name,frame_gate in [('A',np.r_[False,frames[:,1]>0]),('B',good),
-                                ('C',sustained),('D',sustained|tail),('E',sustained|tail)]:
+        gates = [('A', np.r_[False,frames[:,1]>0]), ('B',good), ('C',sustained)]
+        if include_held:
+            gates.extend([('D',sustained|tail),('E',sustained|tail)])
+        for name,frame_gate in gates:
             gate = np.repeat(frame_gate,counts) & (ratio!=1)
             ywet = wet
             if name in ('D','E'):
