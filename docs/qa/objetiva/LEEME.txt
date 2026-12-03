@@ -1,0 +1,21 @@
+PITCH 0.2.0 · QA objetiva del monitor
+Usa el plugin que ya probaste (artefacto 15646779195). Una sesión breve por host. Elige SOLO el WAV de tu tasa actual: 44100 o 48000 Hz. Ambos contienen la misma secuencia de 12 segundos; el canal derecho lleva la misma señal 6 dB más baja.
+
+FL Studio · Proyecto vacío. Importa el WAV al inicio de Playlist, sin estirar ni ajustar al tempo. Mixer: inserta PITCH VST3 como único efecto, quita el limitador del master, centra el panorama y conserva el nivel original del clip y del mezclador. Si FL atenúa el clip por defecto, fija su ganancia al nivel original. Escucha con el editor abierto. Exporta Song, mismo inicio y fin, WAV PCM entero estéreo 24 bits, sin dither, sin cola. Guarda FL-activo.wav. Omite solo PITCH y repite como FL-omitido.wav.
+
+Logic Pro · Proyecto vacío a la tasa del archivo. Arrastra el WAV al inicio de una pista estéreo, sin Flex, cambios de tempo ni ganancia. Inserta únicamente PITCH AU. Desactiva PitchCor y cualquier procesador en la pista/salida, mantén faders a 0 dB y balance centrado. Reproduce y anota. Haz Bounce de los mismos 12 s en PCM WAV interleaved de 24 bits, sin normalización, dither ni cola. Guarda Logic-activo.wav. Omite solo PITCH y exporta Logic-omitido.wav.
+
+Qué observar (A4 = 440 Hz)
+0–1 s y 11–12 s: silencio digital. Con transporte activo, tras estabilizarse, NON-TONAL y campos tonales vacíos.
+1–3 s: A4, 440.00 Hz, 0 cents. Lee hacia 2 s.
+3–5 s: A4, 433.94 Hz, −24 cents. Lee hacia 4 s.
+5–7 s: A4, 446.14 Hz, +24 cents. Lee hacia 6 s.
+7–9 s: vibrato sinusoidal A4 ±35 cents, 2 ciclos/s (431.19–448.99 Hz). Observar oscilación por ambos lados. 
+9–11 s: portamento logarítmico ascendente de 220 Hz (A3) hacia 440 Hz (A4), 600 cents/s. A 10 s la señal pasa por 311.13 Hz (D#4). El monitor analiza ventanas causales de 32 ms; la pantalla se refresca de forma independiente. El instante exacto del dibujo no califica la afinación del barrido.
+
+Abre Medir.html con doble clic. Selecciona el WAV original, el activo y el omitido. Introduce las tres lecturas y los datos de tu sesión. BUILD.txt viene en el paquete del plugin. Pulsa Medir y guarda el TXT. Repite en el otro host. Adjunta los dos TXT al Issue #18 o envíalos al responsable. Puedes enviarnos los cuatro WAV si prefieres que calculemos el residual.
+
+Cancelación automatizada: el medidor resta el render omitido al activo, muestra el pico y cuenta diferencias a través de ambos canales. Conserva posición, ganancia, polaridad y longitud originales. El control compara además el bypass contra el WAV de entrada (hasta 1 LSB del estímulo PCM16 por redondeo). Si falla el control, revisa rango de exportación, ganancia y efectos.
+Criterios por host: tres lecturas A4 dentro de ±2 cents del valor esperado tanto en Hz como en cents, periodicidad ≥95%, silencio limpio y dirección correcta de ambos gestos. El residual activo menos omitido debe ser exactamente cero (−∞ dBFS). Los umbrales se aplican a estas sinusoides y renders controlados. Conserva cualquier fallo. Las voces reales ya fueron probadas.
+
+Reproducción técnica opcional: generar.py genera ambos WAV con Python 3.8+. Para verificar los archivos entregados: shasum -a 256 -c SHA256SUMS

@@ -1,7 +1,7 @@
 project: pre-mix-tools
 version: 0.1.0
 phase: pitch_tonal_monitor
-status: IMPLEMENTING_MONITOR
+status: WAITING_HOST_EVIDENCE
 repository: https://github.com/1z44k90-cloud/pre-mix-tools
 branch: main
 foundation: 2026a15581b0414cf150dab8735f0d18b6dce750
@@ -18,7 +18,20 @@ portable_ci: PASS
 intel_core_ci: PASS
 build_pr: 7
 host_qa_issue: 8
-next_action: "Issue 18: integrate read-only NACF32 monitor, validate VST3 and AUv2, then review real voice in both hosts."
+next_action: "Issue 18: retain pending FL objective gate; accept existing host evidence if available. Manual DAW: Logic. See monitor_qa_020."
+monitor_qa_020:
+  evidence: https://github.com/1z44k90-cloud/pre-mix-tools/issues/18#issuecomment-7363874802
+  artifact: 15646779195
+  run: 46958012172
+  revision: 7aa8266677475ea7fcf45877d92451aea89259f9
+  logic_tones: OWNER_DOCUMENTED_PASS
+  logic_null: INDEPENDENT_PASS_1058400_OF_1058400
+  logic_gestures: OWNER_FUNCTIONAL_PASS
+  fl_voice: OWNER_FUNCTIONAL_PASS
+  fl_objective_host_measurements: UNMEASURED
+  vst3_validator: AUTOMATED_PASS
+  kit: docs/qa/objetiva/PITCH-QA-0.2.0.zip
+  correction_control: "lab/correction-control-c1 at main, no experiment committed; resume after gate."
 recovery: "Read AGENTS.md, run tools/bootstrap.py, inspect issues and PRs before selecting work."
 checkpoint:
   issue: 2
