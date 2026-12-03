@@ -1,0 +1,293 @@
+{
+  "n_centers": 1399,
+  "stable": 190,
+  "matched_intensity": 104,
+  "yin_annotated_pair_count": 732,
+  "annotated_voiced_count": 816,
+  "dry_yin_annotation_abs_error_med_ct": 8.39878859910445,
+  "zero_identity": true,
+  "methods": {
+    "dry": {
+      "finite": true,
+      "same_length": true,
+      "paired_stable": 190,
+      "formant_pairs": 188,
+      "formant_shift_p95_pct": [
+        0.0,
+        0.0
+      ],
+      "envelope_med_db": 0.0,
+      "non_tonal_residual_dbfs": -240.0,
+      "max_delta_sample": 0.16693115234375,
+      "phase_advance_abs_p95_rad": 0.09372923717482426,
+      "edges": {
+        "attack": {
+          "n": 363,
+          "high_band_delta_abs_med_db": 0.0,
+          "positive_flux_delta_abs_p95": 0.0
+        },
+        "end": {
+          "n": 349,
+          "high_band_delta_abs_med_db": 0.0,
+          "positive_flux_delta_abs_p95": 0.0
+        },
+        "fricative_proxy": {
+          "n": 123,
+          "high_band_delta_abs_med_db": 0.0,
+          "positive_flux_delta_abs_p95": 0.0
+        }
+      },
+      "intensity_abs_med_ct": 0.0
+    },
+    "minus50": {
+      "finite": true,
+      "same_length": true,
+      "paired_stable": 186,
+      "formant_pairs": 184,
+      "formant_shift_p95_pct": [
+        11.106995360830544,
+        41.12355211627464
+      ],
+      "envelope_med_db": 1.6563632612597896,
+      "non_tonal_residual_dbfs": -43.9859949741059,
+      "max_delta_sample": 0.392721261078235,
+      "phase_advance_abs_p95_rad": 0.1211139234748208,
+      "edges": {
+        "attack": {
+          "n": 363,
+          "high_band_delta_abs_med_db": 1.0388460458540827,
+          "positive_flux_delta_abs_p95": 0.19662994378825982
+        },
+        "end": {
+          "n": 349,
+          "high_band_delta_abs_med_db": 1.7338468721274687,
+          "positive_flux_delta_abs_p95": 0.1939501843677519
+        },
+        "fricative_proxy": {
+          "n": 123,
+          "high_band_delta_abs_med_db": 0.0,
+          "positive_flux_delta_abs_p95": 0.046324607269406994
+        }
+      },
+      "pitch_abs_med_ct": 2.9664476299605695,
+      "pitch_abs_p95_ct": 13.645563982941892
+    },
+    "plus50": {
+      "finite": true,
+      "same_length": true,
+      "paired_stable": 186,
+      "formant_pairs": 184,
+      "formant_shift_p95_pct": [
+        17.330025634247214,
+        47.04724771438907
+      ],
+      "envelope_med_db": 1.6359598037474654,
+      "non_tonal_residual_dbfs": -43.30494334474382,
+      "max_delta_sample": 0.4674058299794936,
+      "phase_advance_abs_p95_rad": 0.11578597291112941,
+      "edges": {
+        "attack": {
+          "n": 363,
+          "high_band_delta_abs_med_db": 0.9375245072085132,
+          "positive_flux_delta_abs_p95": 0.19074186225233594
+        },
+        "end": {
+          "n": 349,
+          "high_band_delta_abs_med_db": 1.5441078717686274,
+          "positive_flux_delta_abs_p95": 0.19941027341597956
+        },
+        "fricative_proxy": {
+          "n": 123,
+          "high_band_delta_abs_med_db": 0.0,
+          "positive_flux_delta_abs_p95": 0.041490326601697144
+        }
+      },
+      "pitch_abs_med_ct": 3.221785447573808,
+      "pitch_abs_p95_ct": 11.479329151399865
+    },
+    "plus100": {
+      "finite": true,
+      "same_length": true,
+      "paired_stable": 188,
+      "formant_pairs": 186,
+      "formant_shift_p95_pct": [
+        18.640552800139616,
+        54.379330176143355
+      ],
+      "envelope_med_db": 2.2669809396261478,
+      "non_tonal_residual_dbfs": -43.153738330225806,
+      "max_delta_sample": 0.3926645190139229,
+      "phase_advance_abs_p95_rad": 0.10642680258255319,
+      "edges": {
+        "attack": {
+          "n": 363,
+          "high_band_delta_abs_med_db": 0.8799955261367458,
+          "positive_flux_delta_abs_p95": 0.19179393636527417
+        },
+        "end": {
+          "n": 349,
+          "high_band_delta_abs_med_db": 1.6845688605973397,
+          "positive_flux_delta_abs_p95": 0.19017905357381992
+        },
+        "fricative_proxy": {
+          "n": 123,
+          "high_band_delta_abs_med_db": 0.0,
+          "positive_flux_delta_abs_p95": 0.036538585498680345
+        }
+      },
+      "pitch_abs_med_ct": 2.7725434285289055,
+      "pitch_abs_p95_ct": 10.396601435670938
+    },
+    "annotated100": {
+      "finite": true,
+      "same_length": true,
+      "paired_stable": 186,
+      "formant_pairs": 184,
+      "formant_shift_p95_pct": [
+        29.965699567131573,
+        51.91619414983938
+      ],
+      "envelope_med_db": 2.243379463544704,
+      "non_tonal_residual_dbfs": -42.66384674330954,
+      "max_delta_sample": 0.6496583645251478,
+      "phase_advance_abs_p95_rad": 0.09595940279675097,
+      "edges": {
+        "attack": {
+          "n": 363,
+          "high_band_delta_abs_med_db": 0.8103188740998277,
+          "positive_flux_delta_abs_p95": 0.18927565910900412
+        },
+        "end": {
+          "n": 349,
+          "high_band_delta_abs_med_db": 1.8064886475648678,
+          "positive_flux_delta_abs_p95": 0.18188717730733767
+        },
+        "fricative_proxy": {
+          "n": 123,
+          "high_band_delta_abs_med_db": 0.0,
+          "positive_flux_delta_abs_p95": 0.03896560424276575
+        }
+      },
+      "pitch_abs_med_ct": 1.7109827425304331,
+      "pitch_abs_p95_ct": 6.880167996656166
+    },
+    "half": {
+      "finite": true,
+      "same_length": true,
+      "paired_stable": 186,
+      "formant_pairs": 184,
+      "formant_shift_p95_pct": [
+        7.846750160568262,
+        33.119967570003915
+      ],
+      "envelope_med_db": 1.3035318262975126,
+      "non_tonal_residual_dbfs": -44.63624649428456,
+      "max_delta_sample": 0.4197184750849296,
+      "phase_advance_abs_p95_rad": 0.1489369005592064,
+      "edges": {
+        "attack": {
+          "n": 363,
+          "high_band_delta_abs_med_db": 0.7343121224599187,
+          "positive_flux_delta_abs_p95": 0.2003555408056808
+        },
+        "end": {
+          "n": 349,
+          "high_band_delta_abs_med_db": 1.5055522904999883,
+          "positive_flux_delta_abs_p95": 0.19548081929971703
+        },
+        "fricative_proxy": {
+          "n": 123,
+          "high_band_delta_abs_med_db": 0.0,
+          "positive_flux_delta_abs_p95": 0.0511730193882658
+        }
+      },
+      "intensity_abs_med_ct": 10.264655925893035
+    },
+    "full": {
+      "finite": true,
+      "same_length": true,
+      "paired_stable": 187,
+      "formant_pairs": 185,
+      "formant_shift_p95_pct": [
+        8.325419511875605,
+        42.32632423443365
+      ],
+      "envelope_med_db": 1.452474770405425,
+      "non_tonal_residual_dbfs": -42.011873465730545,
+      "max_delta_sample": 0.6399717573720441,
+      "phase_advance_abs_p95_rad": 0.16425646971759916,
+      "edges": {
+        "attack": {
+          "n": 363,
+          "high_band_delta_abs_med_db": 0.8679226021222473,
+          "positive_flux_delta_abs_p95": 0.19214911846241
+        },
+        "end": {
+          "n": 349,
+          "high_band_delta_abs_med_db": 1.7138545960430527,
+          "positive_flux_delta_abs_p95": 0.1936266174740443
+        },
+        "fricative_proxy": {
+          "n": 123,
+          "high_band_delta_abs_med_db": 0.0,
+          "positive_flux_delta_abs_p95": 0.03831144096008262
+        }
+      },
+      "intensity_abs_med_ct": 18.28063558406992
+    }
+  },
+  "signed_motion_toward_target_med_ct": {
+    "dry": 0.0,
+    "half": 5.892361675814213,
+    "full": 13.327283128026624
+  },
+  "note_onsets_s": [
+    0.348,
+    0.541,
+    0.917,
+    1.265,
+    1.382,
+    1.556,
+    2.409,
+    2.612,
+    2.63,
+    2.885,
+    3.204,
+    3.518,
+    3.762,
+    3.953,
+    4.429,
+    4.882,
+    4.937,
+    5.226,
+    5.393,
+    5.793,
+    6.049,
+    6.745,
+    7.1,
+    7.396,
+    7.686,
+    7.895,
+    7.935,
+    8.255,
+    9.125,
+    9.195,
+    9.369,
+    9.654,
+    9.927,
+    10.257,
+    10.49,
+    10.78,
+    11.047,
+    11.372,
+    11.61,
+    11.68,
+    11.918,
+    12.179,
+    12.363,
+    12.516,
+    12.8,
+    13.7,
+    13.909
+  ]
+}
