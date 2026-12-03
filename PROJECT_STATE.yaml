@@ -1,13 +1,13 @@
 project: pre-mix-tools
 version: 0.1.0
-phase: pitch_tonal_monitor
-status: WAITING_HOST_EVIDENCE
+phase: functional_pitch_correction
+status: PRODUCT_LAB_OFFLINE
 repository: https://github.com/1z44k90-cloud/pre-mix-tools
 branch: main
 foundation: 2026a15581b0414cf150dab8735f0d18b6dce750
 verified_tree: 78312e1d0a946d341ea8ee36b5af15888ecf45f0
 history: "Original commit is an ancestor of main"
-active_issue: 18
+active_issue: 22
 issues: {recovery_ci: 1, intel_build: 2, orchestration: 3, research: 4}
 responsible: Project Manager
 tests: {portable_gcc: PASS, daw_fl_vst3: MANUAL_PASS, daw_logic_au: MANUAL_PASS, daw_live_vst3: DEFERRED_NOT_TESTED}
