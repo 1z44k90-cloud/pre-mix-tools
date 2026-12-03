@@ -1,0 +1,70 @@
+{
+  "44100": {
+    "instant": {
+      "hold_mae_ct": 0.016737897995466492,
+      "vibrato_fraction": 0.7862980470637836,
+      "glide_rms_ct": 32.35866536998179,
+      "unvoiced_unity": true,
+      "finite": true,
+      "first_voiced_ms": 11.995464852607663,
+      "settled_ms": 31.99546485260771,
+      "max_command_step_ct": 98.0697654584335,
+      "max_phase_increment_error_rad": 1.1149516633337405e-12,
+      "spectral_peak_shift_hz": [
+        -12.5,
+        -30.0
+      ],
+      "pass_all": false
+    },
+    "center80": {
+      "hold_mae_ct": 0.016348144818075915,
+      "vibrato_fraction": 1.157599260169341,
+      "glide_rms_ct": 32.156342314211656,
+      "unvoiced_unity": true,
+      "finite": true,
+      "first_voiced_ms": 11.995464852607663,
+      "settled_ms": 71.99546485260771,
+      "max_command_step_ct": 98.03647576317952,
+      "max_phase_increment_error_rad": 1.1149516633337405e-12,
+      "spectral_peak_shift_hz": [
+        -12.5,
+        -30.0
+      ],
+      "pass_all": false
+    }
+  },
+  "48000": {
+    "instant": {
+      "hold_mae_ct": 0.012607811642714394,
+      "vibrato_fraction": 0.7867376717077945,
+      "glide_rms_ct": 32.360769565504334,
+      "unvoiced_unity": true,
+      "finite": true,
+      "first_voiced_ms": 11.999999999999956,
+      "settled_ms": 32.0,
+      "max_command_step_ct": 98.07074816131856,
+      "max_phase_increment_error_rad": 9.400132589804951e-13,
+      "spectral_peak_shift_hz": [
+        -12.5,
+        -30.0
+      ],
+      "pass_all": false
+    },
+    "center80": {
+      "hold_mae_ct": 0.012268834778740094,
+      "vibrato_fraction": 1.157572249188226,
+      "glide_rms_ct": 32.15605701086602,
+      "unvoiced_unity": true,
+      "finite": true,
+      "first_voiced_ms": 11.999999999999956,
+      "settled_ms": 72.0,
+      "max_command_step_ct": 98.03586830471215,
+      "max_phase_increment_error_rad": 9.400132589804951e-13,
+      "spectral_peak_shift_hz": [
+        -12.5,
+        -30.0
+      ],
+      "pass_all": false
+    }
+  }
+}
