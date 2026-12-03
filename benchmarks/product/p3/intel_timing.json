@@ -1,0 +1,61 @@
+{
+  "revision": "f6407c7c7a1c5336537e235c4a6a07190c2fbb42",
+  "run": 47053494718,
+  "job": 144071014293,
+  "cpu": "Intel Core i7-8700B @ 3.20 GHz",
+  "os": "macOS 15.7.9",
+  "compiler": "Apple clang 17.0.0, -O2, x86_64, deployment target 13.0",
+  "protocol": "10 seconds of tone per configuration, offline DSP wall clock",
+  "state_bytes": 178600,
+  "rows": [
+    {
+      "hz": 44100,
+      "frames": 64,
+      "p99_us": 176.849,
+      "max_us": 695.628,
+      "p99_percent_of_period": 12.19,
+      "ordinary_new": 0
+    },
+    {
+      "hz": 44100,
+      "frames": 128,
+      "p99_us": 179.936,
+      "max_us": 506.22,
+      "p99_percent_of_period": 6.2,
+      "ordinary_new": 0
+    },
+    {
+      "hz": 44100,
+      "frames": 256,
+      "p99_us": 283.966,
+      "max_us": 622.508,
+      "p99_percent_of_period": 4.89,
+      "ordinary_new": 0
+    },
+    {
+      "hz": 48000,
+      "frames": 64,
+      "p99_us": 132.173,
+      "max_us": 247.096,
+      "p99_percent_of_period": 9.91,
+      "ordinary_new": 0
+    },
+    {
+      "hz": 48000,
+      "frames": 128,
+      "p99_us": 121.06,
+      "max_us": 248.35,
+      "p99_percent_of_period": 4.54,
+      "ordinary_new": 0
+    },
+    {
+      "hz": 48000,
+      "frames": 256,
+      "p99_us": 168.414,
+      "max_us": 253.396,
+      "p99_percent_of_period": 3.16,
+      "ordinary_new": 0
+    }
+  ],
+  "limits": "CI timing only. Physical Ventura HAL, bypass transition, PDC and acoustic acceptance remain open."
+}
