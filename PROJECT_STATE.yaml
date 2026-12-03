@@ -18,13 +18,21 @@ portable_ci: PASS
 intel_core_ci: PASS
 build_pr: 7
 host_qa_issue: 8
-next_action: "Product Lab #22: acoustic validation of P2 on authorized real voice. Monitor #18 remains independently gated."
+next_action: "Product Lab #22: preregister causal wet-path activation on an independent voice take; measure non-tonal residual and omitted tonal correction. Monitor #18 remains independently gated."
 product_lab:
   issue: 22
   branch: lab/product-shifter-p1
-  checkpoint: de2254800656bf86589246fb2a8e72227a581986
+  checkpoint: e1dcaeab5b4352c4f3b6da577e08f909be6b6dc2
   decision: docs/decisions/PRODUCT_CONTROL_LABS.md
-  status: OFFLINE_SYNTHETIC_PASS_REAL_VOICE_PENDING
+  status: P4_ALIGNED_FADE_REJECTED
+  evidence: https://github.com/1z44k90-cloud/pre-mix-tools/issues/22#issuecomment-7380493314
+  consumed_voice_takes: [31, 25]
+  non_tonal_residual_limit_dbfs: -60
+  held_out_take_25:
+    original_residual_dbfs: -51.86
+    fade_residual_dbfs: -51.41
+    fade_energy_p5_db: -3.25
+  acoustic_gates_open: [non_tonal_residual, F2, full_correction_strength, listening]
 control_lab:
   issue: 4
   branch: lab/correction-control-c1
