@@ -1,0 +1,7 @@
+PRE-MIX TOOLS · Product Lab P3 · Sesión ciega V31
+Importa V31-A.wav, V31-B.wav y V31-C.wav en pistas mono separadas del mismo proyecto en Logic. Usa 44.1 kHz y un origen idéntico. Desactiva Flex, plugins y normalización; deja igual la ganancia. Alterna Solo. Cada pista dura 14 segundos. Escucha una vez las tres completas y revisa únicamente el tramo dudoso. Las diferencias de dinámica interna se conservan.
+Sin mirar REVELAR.json, apunta por pista:
+ID / naturalidad del timbre (1–5) / claridad de consonantes (1–5) / estabilidad de las notas (1–5) / clic, duplicación, bombeo o vibrato alterado y segundo / dónde percibes mayor corrección.
+1 = inaceptable, 3 = perceptiblemente afectado, 5 = natural/estable. Si no distingues las condiciones, indícalo. Guarda la hoja o el mensaje antes de abrir la clave. Una sola respuesta basta.
+
+Atribución: Rachel Bittner, Katherine Pasalo, Juan José Bosch, Gabriel Meseguer Brocal y David Rubinstein, vocadito v3 (2021), clip vocadito_31. https://doi.org/10.5281/zenodo.5578807 · licencia Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/. Adaptaciones de PRE-MIX TOOLS: tres versiones con ganancia de escucha igualada; derivadas procesadas por P2, sin respaldo implícito de los autores. Estos WAV de escucha no sustituyen las mediciones sin normalización.

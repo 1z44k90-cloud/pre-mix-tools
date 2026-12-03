@@ -1,0 +1,44 @@
+{
+  "glide_like": {
+    "start_s": 4.935079365079365,
+    "end_s": 5.0750793650793655,
+    "relative": {
+      "half": {
+        "n": 14,
+        "wet_dry_rms_ct": 34.50144286345131,
+        "excursion_fraction": 1.1291419380532057
+      },
+      "full": {
+        "n": 14,
+        "wet_dry_rms_ct": 32.580016983264045,
+        "excursion_fraction": 1.1419169769013915
+      },
+      "plus100": {
+        "n": 15,
+        "wet_dry_rms_ct": 86.82458771787623,
+        "excursion_fraction": 1.1467059070936496
+      }
+    }
+  },
+  "vibrato_like": {
+    "start_s": 12.845079365079364,
+    "end_s": 13.195079365079366,
+    "relative": {
+      "half": {
+        "n": 36,
+        "wet_dry_rms_ct": 15.619249844171138,
+        "excursion_fraction": 1.5374156244869241
+      },
+      "full": {
+        "n": 36,
+        "wet_dry_rms_ct": 29.05437651323865,
+        "excursion_fraction": 2.032507181278344
+      },
+      "plus100": {
+        "n": 36,
+        "wet_dry_rms_ct": 100.02905826660604,
+        "excursion_fraction": 1.2258332860609906
+      }
+    }
+  }
+}
