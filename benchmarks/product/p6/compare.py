@@ -34,7 +34,7 @@ def marks(x,start,end,period):
     return np.asarray(found),waits
 
 
-def psola(x,ratio,span,gate):
+def psola(x,ratio,span,gate,supported=None):
     # Adapted from Sanna Wager's td_psola.py, see LICENSE-TD-PSOLA.
     y=x.copy()
     offset=np.zeros(len(x))
@@ -67,6 +67,8 @@ def psola(x,ratio,span,gate):
             sl=slice(d-left-start,d+right-start)
             acc[sl]+=w*x[s-left:s+right]; den[sl]+=w; moment[sl]+=w*(s-d)
         valid=den>1e-12
+        if supported is not None:
+            supported[start:end]=valid
         y[start:end][valid]=acc[valid]/den[valid]
         offset[start:end][valid]=moment[valid]/den[valid]
         fallback+=int((~valid).sum())
@@ -74,15 +76,16 @@ def psola(x,ratio,span,gate):
                          run_buffer_max_ms=max(lengths,default=0)*1000/FS,fallback_samples=int(fallback))
 
 
-def main(exe,src,out):
+def main(exe,src,out,take31=False):
     out.mkdir(exist_ok=True,parents=True)
-    rate,pcm=wavfile.read(src/'Audio/vocadito_1.wav')
+    clip=31 if take31 else 1
+    rate,pcm=wavfile.read(src/f'Audio/vocadito_{clip}.wav')
     assert rate==FS and pcm.dtype==np.int16
-    x=pcm[:6*FS].astype(float)/32768
+    x=(pcm if take31 else pcm[:6*FS]).astype(float)/32768
     frames=np.loadtxt(io.BytesIO(subprocess.check_output([exe,str(FS)],input=x.tobytes())))
     gate=np.repeat(np.r_[False,frames[:,1]>0],np.diff(np.r_[0,frames[:,0].astype(int),len(x)]))
     centers=np.arange(voice.HALF+4,len(x)-voice.HALF-4,voice.HOP)
-    ann=np.loadtxt(src/'Annotations/F0/vocadito_1_f0.csv',delimiter=',')
+    ann=np.loadtxt(src/f'Annotations/F0/vocadito_{clip}_f0.csv',delimiter=',')
     ref=ann[np.searchsorted((ann[1:,0]+ann[:-1,0])/2,centers/FS),1]
     midi=69+12*np.log2(np.maximum(1,ref)/440)
     dev=100*(np.floor(midi+.5)-midi)
@@ -91,7 +94,7 @@ def main(exe,src,out):
     quiet=np.zeros(len(x),bool)
     for c in centers[ndimage.maximum_filter1d(ref,11)<=0]:
         quiet[c-220:c+220]=True
-    notes=np.loadtxt(src/'Annotations/Notes/vocadito_1_notesA1.csv',delimiter=',')
+    notes=np.loadtxt(src/f'Annotations/Notes/vocadito_{clip}_notesA1.csv',delimiter=',')
     masks={k:np.min(abs(centers[:,None]/FS-t),axis=1)<=.04 for k,t in
            [('attack',notes[:,0]),('end',notes[:,0]+notes[:,2])]}
     render=correct.render_delays
@@ -110,7 +113,18 @@ def main(exe,src,out):
         else:
             ratio=np.where(gate,2**(int(label)/1200),1.)
             original=np.where(gate,render(x,ratio,span),x)
-        y,offset,info=psola(x,ratio,span,gate)
+        supported=np.zeros(len(x),bool) if take31 and label=='full' else None
+        y,offset,info=psola(x,ratio,span,gate,supported)
+        if supported is not None:
+            order=abs(1200*np.log2(ratio))
+            mid=(ann[1:,0]+ann[:-1,0])/2
+            eligible=(ann[np.searchsorted(mid,np.arange(len(x))/FS),1]>0)&(order>=8)
+            energy=np.r_[0.,np.cumsum(quiet*(original-x)**2)]
+            start=int(np.argmax(energy[FS:]-energy[:-FS]))
+            hotspot=np.zeros(len(x),bool)
+            hotspot[start:start+FS]=quiet[start:start+FS]
+            assert quiet.sum()==135080
+
         delays,w=heads(ratio,span)
         orig_off=np.where(gate & (ratio!=1),-np.sum(delays*w,axis=0),0)
         for method,signal,off in [('A',original,orig_off),('PSOLA',y,offset)]:
@@ -124,6 +138,13 @@ def main(exe,src,out):
                 err=abs(shift[valid]-int(label))
                 row.update(pitch_med_ct=float(np.median(err)),pitch_p95_ct=float(np.percentile(err,95)))
             if label=='full':
+                if supported is not None:
+                    dropped=eligible & ~(gate if method=='A' else supported)
+                    row.update(eligible_samples=int(eligible.sum()),omitted_samples=int(dropped.sum()),
+                        omitted_ms=float(dropped.sum()*1000/FS),omitted_pct=float(100*dropped.sum()/eligible.sum()),
+                        omitted_cent_seconds=float(order[dropped].sum()/FS),
+                        quiet_samples=int(quiet.sum()),hotspot_start=start,hotspot_quiet=int(hotspot.sum()),
+                        hotspot_dbfs=float(voice.db(np.sqrt(np.mean((signal[hotspot]-x[hotspot])**2)))))
                 audio[method]=signal
                 pair=[]
                 for c in centers[stable]:
@@ -151,10 +172,16 @@ def main(exe,src,out):
     for method in ('A','PSOLA'):
         for l,a in [('half',.5),('full',1.)]:
             m=shifts[method,l][common]
+            if take31:
+                rows[method+'_'+l]['toward_target_le_2ct']=int(np.sum(m*np.sign(dev[common])<=2))
             rows[method+'_'+l].update(intensity_n=len(m),intensity_error_ct=float(np.median(abs(m-a*dev[common]))),
                                      signed_motion_ct=float(np.median(m*np.sign(dev[common]))))
     unity,_,_=psola(x,np.ones_like(x),span,gate)
     assert np.array_equal(unity,x)
+    if take31:
+        assert abs(rows['A_full']['residual_dbfs']+42.011873465730545)<1e-8
+        (out/'take31.json').write_text(json.dumps(rows,indent=2,allow_nan=False))
+        return
     active=abs(x)>.01
     gain={k:np.sqrt(np.mean(x[active]**2)/np.mean(v[active]**2)) for k,v in audio.items()}
     headroom=min(1.,.94/max(np.max(abs(v))*gain[k] for k,v in audio.items()))
@@ -166,4 +193,4 @@ def main(exe,src,out):
     (out/'CLAVE.json').write_text(json.dumps(key,indent=2))
     (out/'results.json').write_text(json.dumps(rows,indent=2,allow_nan=False))
 if __name__=='__main__':
-    main(sys.argv[1],Path(sys.argv[2]),Path(sys.argv[3]))
+    main(sys.argv[1],Path(sys.argv[2]),Path(sys.argv[3]),take31=sys.argv[4:]==["--take31"])
