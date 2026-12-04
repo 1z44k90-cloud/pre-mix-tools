@@ -34,7 +34,7 @@ def marks(x,start,end,period):
     return np.asarray(found),waits
 
 
-def psola(x,ratio,span,gate,supported=None):
+def psola(x,ratio,span,gate,supported=None,closure=None):
     # Adapted from Sanna Wager's td_psola.py, see LICENSE-TD-PSOLA.
     y=x.copy()
     offset=np.zeros(len(x))
@@ -71,6 +71,14 @@ def psola(x,ratio,span,gate,supported=None):
             supported[start:end]=valid
         y[start:end][valid]=acc[valid]/den[valid]
         offset[start:end][valid]=moment[valid]/den[valid]
+        if closure is not None:
+            # Complete the final grain's partition of unity on the content timeline.
+            tail=slice(dest[-1]-start,None)
+            weights=den[tail]
+            assert np.all((weights>=0)&(weights<=1+1e-12))
+            y[dest[-1]:end]=acc[tail]+(1-weights)*x[dest[-1]:end]
+            offset[dest[-1]:end]=moment[tail]
+            closure[dest[-1]:end]=weights
         fallback+=int((~valid).sum())
     return y,offset,dict(marks=mark_count,search_after_mark_max_ms=max(waits,default=0)*1000/FS,
                          run_buffer_max_ms=max(lengths,default=0)*1000/FS,fallback_samples=int(fallback))

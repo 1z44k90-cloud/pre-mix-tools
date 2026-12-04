@@ -17,7 +17,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'f0'))
 from f0_compare import autocorrelation
 
 
-def commands(x):
+def commands(x, amount=1., mask=None):
     nwin=round(.032*FS)
     records=[]
     for end in range(nwin,len(x)+1,FS//100):
@@ -29,7 +29,7 @@ def commands(x):
         params.update(ratio=ratio,span=span)
         return render(x,ratio,span)
     with patch.object(correct.subprocess,'run',return_value=SimpleNamespace(stdout=''.join(records).encode())),patch.object(correct,'render_delays',capture):
-        a,_=correct.process(x,FS,'oracle',set(range(12)))
+        a,_=correct.process(x,FS,'oracle',set(range(12)) if mask is None else mask,amount)
     return a,params['ratio'],params['span']
 
 
