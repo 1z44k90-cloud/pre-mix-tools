@@ -16,14 +16,14 @@ struct Controls {
 class Reader {
  public:
   void reset() noexcept { write_ = 0; count_ = 0; phase_ = 0.; }
-  double tick(double x, double span, double ratio, bool dry) noexcept {
+  double tick(double x, double span, double ratio, bool dry, double base = 2.) noexcept {
     double y = x;
     if (!dry) {
       y = 0.;
       for (double offset : {0., .5}) {
         double p = phase_ + offset;
         if (p >= 1.) p -= 1.;
-        const double delay = 2. + span * p;
+        const double delay = base + span * p;
         if (delay > count_) continue;  // P1 np.interp(left=0)
         const int whole = static_cast<int>(delay);
         const double fraction = delay - whole;
@@ -47,8 +47,11 @@ class Reader {
   double phase_{};
 };
 
-class Stream {
+// P3 retains its original policy. R1 uses the same detector, controller and reader.
+template<bool centered>
+class BasicStream {
  public:
+  static constexpr int latency = centered ? 1602 : 0;
   bool prepare(int rate) noexcept {
     rate_ = detector_.prepare(rate,32) ? rate : 0;
     reset();
@@ -57,6 +60,12 @@ class Stream {
   void reset() noexcept {
     detector_.reset();
     reader_.reset();
+    if constexpr (centered) {
+      dry_.fill(0.);
+      dry_pos_ = 0;
+      gate_ = 0.;
+      active_span_ = .020 * rate_;
+    }
     previous_ = 0;
     note_ = -1;
     cents_ = 0.;
@@ -71,11 +80,24 @@ class Stream {
     controls_ = settings;
     return true;
   }
-  void process(const double* input, double* output, std::size_t length) noexcept {
+  template<class Sample>
+  void process(const Sample* input, Sample* output, std::size_t length) noexcept {
     for (std::size_t i = 0; i < length; ++i) {
       const double x = input[i];
       if (rate_ == 0) { output[i] = x; continue; }
-      output[i] = reader_.tick(x, span_, ratio_, controls_.bypass || cents_ == 0.);
+      if constexpr (centered) {
+        const double dry = dry_[dry_pos_];
+        dry_[dry_pos_] = x;
+        if (++dry_pos_ == latency) dry_pos_ = 0;
+        const bool enable = !controls_.bypass && controls_.amount > 0. && cents_ != 0.;
+        // Linear complementary weights preserve identical paths at unity gain.
+        const double step = 1. / (rate_ * .005);
+        gate_ = enable ? std::min(1.,gate_+step) : std::max(0.,gate_-step);
+        active_span_ += std::clamp(span_ - active_span_, -.25, .25);
+        const double wet = reader_.tick(x,active_span_,ratio_,gate_ == 0.,
+                                        latency - .5 * active_span_);
+        output[i] = gate_ == 0. ? dry : dry + gate_*(wet-dry);
+      } else output[i] = reader_.tick(x, span_, ratio_, controls_.bypass || cents_ == 0.);
       premix::NacfFrame frame;
       if (detector_.push(x,frame)) update(frame);
     }
@@ -117,5 +139,11 @@ class Stream {
   premix::Nacf detector_;
   Reader reader_;
   Controls controls_;
+  std::array<double, centered ? latency : 0> dry_{};
+  int dry_pos_{};
+  double active_span_{}, gate_{};
+
 };
+using Stream = BasicStream<false>;
+using R1Stream = BasicStream<true>;
 } // namespace product_lab
