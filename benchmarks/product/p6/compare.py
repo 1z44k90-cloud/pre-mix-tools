@@ -34,7 +34,7 @@ def marks(x,start,end,period):
     return np.asarray(found),waits
 
 
-def psola(x,ratio,span,gate,supported=None,closure=None):
+def psola(x,ratio,span,gate,supported=None,closure=None,read_offset=None):
     # Adapted from Sanna Wager's td_psola.py, see LICENSE-TD-PSOLA.
     y=x.copy()
     offset=np.zeros(len(x))
@@ -78,6 +78,18 @@ def psola(x,ratio,span,gate,supported=None,closure=None):
             assert np.all((weights>=0)&(weights<=1+1e-12))
             y[dest[-1]:end]=acc[tail]+(1-weights)*x[dest[-1]:end]
             offset[dest[-1]:end]=moment[tail]
+            if read_offset is not None:
+                # P8: the original time base is recovered inside this same tail.
+                delta=(source[-1]-dest[-1])*weights**2*(3-2*weights)
+                n=np.arange(dest[-1],end)
+                pos=n+delta
+                left=np.floor(pos).astype(int)
+                assert left.min()>=0 and pos.max()<=len(x)-1
+                frac=pos-left
+                aligned=(1-frac)*x[left]+frac*x[np.minimum(left+1,len(x)-1)]
+                y[n]=acc[tail]+(1-weights)*aligned
+                offset[n]=moment[tail]+(1-weights)*delta
+                read_offset[n]=delta
             closure[dest[-1]:end]=weights
         fallback+=int((~valid).sum())
     return y,offset,dict(marks=mark_count,search_after_mark_max_ms=max(waits,default=0)*1000/FS,
