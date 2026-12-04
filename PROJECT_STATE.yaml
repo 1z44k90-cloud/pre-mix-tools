@@ -151,4 +151,13 @@ hal_sustained:
   virtual_observation: FAIL
   experimental_short_only: ["48000/64/24", "48000/128/24"]
   historical_sleep_until: FAIL
-  downstream: "Issue 18 depends on Issue 15 coverage and performance review."
+  downstream: "Issue 15 closed after acceptance of six production configurations. Monitor implementation tracked in issue 18."
+
+pitch_monitor:
+  issue: 18
+  qualified_core_merge: 64603d2b620d68edd60c13bfd2bf02b5bc104c18
+  branch: feature/pitch-monitor
+  host_protocol: docs/qa/PITCH_MONITOR.md
+  detector: NACF32
+  recording_qa: {fl_studio_vst3: PENDING, logic_pro_auv2: PENDING}
+  next: "Review monitor CI and package checksums in issue 18, then validate one authorized recording in both hosts."

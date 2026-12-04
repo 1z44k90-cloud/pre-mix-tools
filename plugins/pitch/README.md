@@ -1,6 +1,6 @@
-# PITCH 0.1.0
+# PITCH 0.2.0 · Monitor tonal
 
-Prototipo interno para validar la integración VST3 y AUv2 en macOS Intel. Acepta canales de entrada y salida mono o estéreo. Copia la señal sin alterar muestras ni agregar latencia. La corrección de afinación, la interfaz visual y el sidechain se incorporarán en builds posteriores.
+PITCH monitoriza voces monofónicas y entrega la señal original, muestra por muestra. NACF32 analiza el canal mono o el izquierdo de una pista estéreo a 44.1 o 48 kHz. La interfaz indica estado tonal, frecuencia fundamental, nota más cercana a La4 = 440 Hz, desviación en cents y periodicidad como indicador de confianza. Fuera de esas frecuencias de muestreo se conserva el paso directo y se indica que el análisis no está disponible.
 
 ## Compilación reproducible
 
@@ -21,8 +21,21 @@ Los bundles de esa compilación quedan en `build-pitch/out`. El workflow oficial
 
 ## Prueba en DAW
 
-Descomprime el archivo `.tar.gz` de CI y copia `PITCH.vst3` a `~/Library/Audio/Plug-Ins/VST3` para FL Studio o Ableton Live 12. Copia `PITCH.component` a `~/Library/Audio/Plug-Ins/Components` para Logic Pro. Reinicia el host o reescanea su lista de plugins.
+Cierra el DAW. Descarga el artefacto **PITCH-macOS-x86_64** de la ejecución de GitHub Actions del monitor y descomprime el ZIP. Abre Terminal en la carpeta que contiene el archivo tar.gz y su checksum y ejecuta:
 
-Carga PITCH en una pista mono y después en una estéreo. Reproduce un archivo conocido, exporta con y sin PITCH y verifica que ambos renders se cancelen al invertir la polaridad de uno. Registra versión exacta de DAW, macOS, arquitectura, formato, commit del build y resultados. Si macOS bloquea el bundle, registra el mensaje. Mantén activadas las protecciones del sistema.
+```bash
+shasum -a 256 -c PITCH-macOS-x86_64.sha256
+```
+
+Continúa únicamente si ves `PITCH-macOS-x86_64.tar.gz: OK`. Descomprime el tar.gz con Utilidad de Compresión. Guarda una copia del PITCH anterior si ya estaba instalado. En Finder usa **Ir → Ir a la carpeta** y copia los bundles a estas ubicaciones de tu cuenta, creando las carpetas de destino si hacen falta:
+
+| Host | Bundle | Carpeta |
+| --- | --- | --- |
+| FL Studio | `PITCH.vst3` | `~/Library/Audio/Plug-Ins/VST3/` |
+| Logic Pro | `PITCH.component` | `~/Library/Audio/Plug-Ins/Components/` |
+
+Reabre el host. En FL Studio actualiza la lista con Plugin Manager. En Logic comprueba PITCH en el Gestor de módulos y vuelve a verificarlo si es necesario. Conserva `BUILD.txt` y los informes de los validadores para identificar el build. Si macOS bloquea la carga, registra el mensaje exacto y conserva activadas las protecciones del sistema.
+
+Para probar voces reales y comprobar el paso directo, sigue el [protocolo de validación](../../docs/qa/PITCH_MONITOR.md). En el repositorio privado está en `docs/qa/PITCH_MONITOR.md` en la revisión indicada por `BUILD.txt`.
 
 Los identificadores AUv2 son `aufx / Ptch / Pmxt`. El VST3 usa el UID que iPlug2 deriva del código de fabricante `Pmxt` y el código de producto `Ptch`. Conserva los identificadores al evolucionar el plugin.

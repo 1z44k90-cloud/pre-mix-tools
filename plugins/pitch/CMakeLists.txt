@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(PitchPlugins VERSION 0.1.0 LANGUAGES C CXX)
+project(PitchPlugins VERSION 0.2.0 LANGUAGES C CXX OBJCXX)
 
 if(NOT CMAKE_SYSTEM_NAME STREQUAL "Darwin")
     message(FATAL_ERROR "PITCH plugin bundles target macOS. Use the root project for portable tests.")
@@ -21,10 +21,20 @@ find_package(iPlug2 REQUIRED COMPONENTS IPlug)
 include(CTest)
 add_subdirectory(../.. "${CMAKE_BINARY_DIR}/portable")
 
+set(CMAKE_OBJCXX_STANDARD 17)
+set(CMAKE_OBJCXX_STANDARD_REQUIRED ON)
+set_source_files_properties(editor.mm PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
+
+if(BUILD_TESTING)
+    add_executable(pitch_monitor_test monitor_test.cpp)
+    target_link_libraries(pitch_monitor_test PRIVATE pitch_core)
+    add_test(NAME pitch.monitor COMMAND pitch_monitor_test)
+endif()
+
 iplug_add_plugin(PITCH
     FORMATS VST3 AU
     UI NONE
-    SOURCES PitchPlugin.cpp
+    SOURCES PitchPlugin.cpp editor.mm
     DEFINES NO_IGRAPHICS SAMPLE_TYPE_FLOAT
     LINK pitch_core
 )
@@ -32,3 +42,4 @@ iplug_add_plugin(PITCH
 if(NOT TARGET PITCH-vst3 OR NOT TARGET PITCH-au)
     message(FATAL_ERROR "Both the VST3 SDK and macOS AUv2 format are required.")
 endif()
+
