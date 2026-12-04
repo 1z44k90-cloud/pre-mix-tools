@@ -84,7 +84,14 @@ class BasicStream {
   void process(const Sample* input, Sample* output, std::size_t length) noexcept {
     for (std::size_t i = 0; i < length; ++i) {
       const double x = input[i];
-      if (rate_ == 0) { output[i] = x; continue; }
+      if (rate_ == 0) {
+        if constexpr (centered) {
+          output[i] = dry_[dry_pos_];
+          dry_[dry_pos_] = x;
+          if (++dry_pos_ == latency) dry_pos_ = 0;
+        } else output[i] = x;
+        continue;
+      }
       if constexpr (centered) {
         const double dry = dry_[dry_pos_];
         dry_[dry_pos_] = x;

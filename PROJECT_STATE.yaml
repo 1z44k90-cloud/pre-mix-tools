@@ -1,7 +1,7 @@
 project: pre-mix-tools
 version: 0.1.0
 phase: pitch_tonal_monitor
-status: WAITING_HOST_EVIDENCE
+status: R1_INTERNAL_AU_VALIDATION
 repository: https://github.com/1z44k90-cloud/pre-mix-tools
 branch: main
 foundation: 2026a15581b0414cf150dab8735f0d18b6dce750
@@ -18,7 +18,7 @@ portable_ci: PASS
 intel_core_ci: PASS
 build_pr: 7
 host_qa_issue: 8
-next_action: "Issue 18: retain pending FL objective gate; accept existing host evidence if available. Manual DAW: Logic. See monitor_qa_020."
+next_action: "Issue #22: verify PitchR1 Intel workflow, AU PCM and private artifact, then listen in Logic."
 monitor_qa_020:
   evidence: https://github.com/1z44k90-cloud/pre-mix-tools/issues/18#issuecomment-7363874802
   artifact: 15646779195
@@ -133,3 +133,10 @@ hal_sustained:
   experimental_short_only: ["48000/64/24", "48000/128/24"]
   historical_sleep_until: FAIL
   downstream: "Issue 18 depends on Issue 15 coverage and performance review."
+
+r1_internal:
+  branch: lab/r1-logic
+  contract: docs/decisions/R1.md
+  nominal_latency_samples: 1602
+  predecessor: https://github.com/1z44k90-cloud/pre-mix-tools/issues/22#issuecomment-7396568551
+  stage: portable_pcm_verified_mac_validation_pending

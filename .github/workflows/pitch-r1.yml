@@ -1,0 +1,70 @@
+name: PitchR1 AU interno
+on:
+  push:
+    branches: [lab/r1-logic]
+    paths: ['plugins/pitch-r1/**', 'benchmarks/product/r1/**', 'benchmarks/product/p3/stream.hpp', '.github/workflows/pitch-r1.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  au:
+    runs-on: macos-15-intel
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Measure R1 on Intel
+        run: |
+          set -eo pipefail
+          test "$(uname -m)" = x86_64
+          clang++ -std=c++17 -O3 benchmarks/product/p3/stream_test.cpp -o "$RUNNER_TEMP/p3"
+          clang++ -std=c++17 -O3 -DPITCH_R1_TEST benchmarks/product/p3/stream_test.cpp -o "$RUNNER_TEMP/r1"
+          python3 benchmarks/product/r1/verify.py "$RUNNER_TEMP/p3" "$RUNNER_TEMP/r1" | tee "$RUNNER_TEMP/intel.jsonl"
+      - name: Build R1 only
+        run: |
+          bash plugins/pitch/fetch-dependencies.sh "$RUNNER_TEMP/deps"
+          cmake -S plugins/pitch-r1 -B "$RUNNER_TEMP/build" -G Ninja -DIPLUG2_DIR="$RUNNER_TEMP/deps/iPlug2" -DCMAKE_OSX_ARCHITECTURES=x86_64 -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 -DCMAKE_BUILD_TYPE=Release
+          cmake --build "$RUNNER_TEMP/build" --target PitchR1-au --parallel 4
+      - name: Verify, sign, validate and measure AU output
+        shell: bash
+        run: |
+          set -eo pipefail
+          bundle="$RUNNER_TEMP/build/out/PitchR1.component"
+          bin="$bundle/Contents/MacOS/PitchR1"
+          test "$(lipo -archs "$bin")" = x86_64
+          xcrun vtool -show-build "$bin" | awk '$1=="minos" && $2=="13.0" {ok=1} END {exit !ok}'
+          codesign --force --sign - "$bundle"
+          codesign --verify --strict "$bundle"
+          dst="/Library/Audio/Plug-Ins/Components"
+          sudo mkdir -p "$dst"
+          sudo ditto "$bundle" "$dst/PitchR1.component"
+          sudo touch "$dst"
+          sudo killall -9 AudioComponentRegistrar 2>/dev/null || true
+          for attempt in {1..12}; do
+            auval -a > "$RUNNER_TEMP/units.txt"
+            if grep -Eq 'aufx[[:space:]]+Prx1[[:space:]]+Pmxt' "$RUNNER_TEMP/units.txt"; then break; fi
+            sleep 2
+          done
+          auval -v aufx Prx1 Pmxt | tee "$RUNNER_TEMP/auval.txt"
+          grep -q 'AU VALIDATION SUCCEEDED' "$RUNNER_TEMP/auval.txt"
+          clang++ -std=c++17 benchmarks/product/r1/au_pcm.cpp -framework AudioToolbox -framework AudioUnit -o "$RUNNER_TEMP/au-pcm"
+          "$RUNNER_TEMP/au-pcm" | tee "$RUNNER_TEMP/au-pcm.txt"
+          stage="$RUNNER_TEMP/internal"
+          mkdir -p "$stage"
+          ditto "$bundle" "$stage/PitchR1.component"
+          cp "$RUNNER_TEMP"/{auval.txt,au-pcm.txt,intel.jsonl} "$stage/"
+          cp plugins/pitch-r1/README.md "$stage/"
+          cp "$RUNNER_TEMP/deps/iPlug2/LICENSE.txt" "$stage/iPlug2-LICENSE.txt"
+          echo "$GITHUB_SHA" > "$stage/COMMIT"
+          cd "$RUNNER_TEMP"
+          tar -czf PitchR1.tar.gz -C "$stage" .
+          shasum -a 256 PitchR1.tar.gz > PitchR1.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: PitchR1-AUv2-internal-Intel
+          path: |
+            ${{ runner.temp }}/PitchR1.tar.gz
+            ${{ runner.temp }}/PitchR1.sha256
+          if-no-files-found: error
+          retention-days: 14
