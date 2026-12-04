@@ -1,7 +1,7 @@
 name: PitchR1 AU interno
 on:
-  push:
-    branches: [lab/r1-logic]
+  pull_request:
+    branches: [lab/p3-streaming]
     paths: ['plugins/pitch-r1/**', 'benchmarks/product/r1/**', 'benchmarks/product/p3/stream.hpp', '.github/workflows/pitch-r1.yml']
   workflow_dispatch:
 permissions:
