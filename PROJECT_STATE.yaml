@@ -1,13 +1,13 @@
 project: pre-mix-tools
 version: 0.1.0
-phase: pitch_tonal_monitor
-status: WAITING_HOST_EVIDENCE
+phase: internal_logic_prototype
+status: R1_INTERNAL_AU_VALIDATION
 repository: https://github.com/1z44k90-cloud/pre-mix-tools
-branch: main
+branch: lab/r1-logic
 foundation: 2026a15581b0414cf150dab8735f0d18b6dce750
 verified_tree: 78312e1d0a946d341ea8ee36b5af15888ecf45f0
 history: "Original commit is an ancestor of main"
-active_issue: 18
+active_issue: 22
 issues: {recovery_ci: 1, intel_build: 2, orchestration: 3, research: 4}
 responsible: Project Manager
 tests: {portable_gcc: PASS, daw_fl_vst3: MANUAL_PASS, daw_logic_au: MANUAL_PASS, daw_live_vst3: DEFERRED_NOT_TESTED}
@@ -18,7 +18,26 @@ portable_ci: PASS
 intel_core_ci: PASS
 build_pr: 7
 host_qa_issue: 8
-next_action: "Issue 18: retain pending FL objective gate; accept existing host evidence if available. Manual DAW: Logic. See monitor_qa_020."
+next_action: "Verify R1 Intel job, AU PCM, auval and private artifact; then listen in Logic."
+product_lab:
+  issue: 22
+  branch: lab/product-shifter-p1
+  checkpoint: 2a208f61a58e69f3179224fdfa2d1e01cdfbdbe9
+  decision: docs/decisions/PRODUCT_CONTROL_LABS.md
+  status: P8_REJECTED_FOR_PROMOTION
+  evidence: https://github.com/1z44k90-cloud/pre-mix-tools/issues/22#issuecomment-7396568551
+  consumed_voice_takes: [31, 25]
+  non_tonal_residual_limit_dbfs: -60
+  held_out_take_25:
+    original_residual_dbfs: -51.86
+    fade_residual_dbfs: -51.41
+    fade_energy_p5_db: -3.25
+  acoustic_gates_open: [non_tonal_residual, F2, full_correction_strength, listening]
+control_lab:
+  issue: 4
+  branch: lab/correction-control-c1
+  checkpoint: 631519863c4c00cadb8525743c5e0842a08daa67
+  status: C4_ARCHIVED_INDEPENDENT
 monitor_qa_020:
   evidence: https://github.com/1z44k90-cloud/pre-mix-tools/issues/18#issuecomment-7363874802
   artifact: 15646779195
@@ -133,3 +152,10 @@ hal_sustained:
   experimental_short_only: ["48000/64/24", "48000/128/24"]
   historical_sleep_until: FAIL
   downstream: "Issue 18 depends on Issue 15 coverage and performance review."
+
+r1_internal:
+  branch: lab/r1-logic
+  contract: docs/decisions/R1.md
+  nominal_latency_samples: 1602
+  predecessor: https://github.com/1z44k90-cloud/pre-mix-tools/issues/22#issuecomment-7396568551
+  stage: portable_pcm_verified_mac_validation_pending
