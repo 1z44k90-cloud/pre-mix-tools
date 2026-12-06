@@ -4,13 +4,19 @@
 class PitchPlugin final : public iplug::Plugin {
 public:
   explicit PitchPlugin(const iplug::InstanceInfo& info);
+  void OnActivate(bool active) override {
+    if (active) prepareEngine();
+  }
   void OnReset() override {
-    const double rate = GetSampleRate();
-    engine_.prepare(rate == 44100. || rate == 48000. ? static_cast<int>(rate) : 0);
+    prepareEngine();
     SetLatency(product_lab::R1Stream::latency);
   }
   void ProcessBlock(iplug::sample** inputs, iplug::sample** outputs, int count) override;
 private:
+  void prepareEngine() {
+    const double rate = GetSampleRate();
+    engine_.prepare(rate == 44100. || rate == 48000. ? static_cast<int>(rate) : 0);
+  }
   enum { Target, Amount, Speed, Bypass, Count };
   product_lab::R1Stream engine_;
 };
@@ -26,6 +32,7 @@ PitchPlugin::PitchPlugin(const iplug::InstanceInfo& info)
   GetParam(Speed)->InitDouble("Speed", 25., 0., 200., 1., "ms");
   GetParam(Bypass)->InitBool("Internal bypass", false);
   MakeDefaultPreset();
+  prepareEngine();  // A first render at the default rate may precede a host reset.
 }
 void PitchPlugin::ProcessBlock(iplug::sample** inputs, iplug::sample** outputs, int count) {
   if (count <= 0 || NOutChansConnected() < 1) return;
