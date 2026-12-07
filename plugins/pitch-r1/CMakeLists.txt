@@ -1,0 +1,14 @@
+cmake_minimum_required(VERSION 3.25)
+project(PitchR1 VERSION 0.3.0 LANGUAGES C CXX OBJCXX)
+if(NOT CMAKE_OSX_ARCHITECTURES STREQUAL "x86_64" OR
+   NOT CMAKE_OSX_DEPLOYMENT_TARGET VERSION_EQUAL "13.0")
+  message(FATAL_ERROR "R1 requires Intel and macOS deployment target 13.0")
+endif()
+set(IPLUG_DEPLOY_PLUGINS OFF)
+set(IPLUG2_UNIVERSAL OFF)
+include("${IPLUG2_DIR}/iPlug2.cmake")
+find_package(iPlug2 REQUIRED COMPONENTS IPlug)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+iplug_add_plugin(PitchR1 FORMATS AU UI NONE SOURCES PitchPlugin.cpp
+                 DEFINES NO_IGRAPHICS SAMPLE_TYPE_FLOAT)

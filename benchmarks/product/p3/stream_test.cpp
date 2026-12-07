@@ -24,7 +24,11 @@ int main(int argc, char** argv) {
   if (argc != 6) return 1;
   const int rate = std::atoi(argv[1]), block = std::atoi(argv[2]);
   const bool events = !std::strcmp(argv[5],"events"), reset = !std::strcmp(argv[5],"reset");
+#ifdef PITCH_R1_TEST
+  product_lab::R1Stream stream;
+#else
   product_lab::Stream stream;
+#endif
   product_lab::Controls controls;
   controls.amount = std::atof(argv[3]);
   controls.mask = std::strtoul(argv[4],nullptr,10);
