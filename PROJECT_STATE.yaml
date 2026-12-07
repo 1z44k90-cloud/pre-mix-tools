@@ -1,7 +1,7 @@
 project: pre-mix-tools
 version: 0.1.0
 phase: internal_logic_prototype
-status: R1_INTERNAL_AU_VALIDATION
+status: R1_READY_FOR_LOGIC
 repository: https://github.com/1z44k90-cloud/pre-mix-tools
 branch: lab/r1-logic
 foundation: 2026a15581b0414cf150dab8735f0d18b6dce750
@@ -18,7 +18,7 @@ portable_ci: PASS
 intel_core_ci: PASS
 build_pr: 7
 host_qa_issue: 8
-next_action: "Verify R1 Intel job, AU PCM, auval and private artifact; then listen in Logic."
+next_action: "Issue #22: escuchar el artefacto 15998614282 en Logic Pro sobre Ventura Intel y registrar la observación del propietario."
 product_lab:
   issue: 22
   branch: lab/product-shifter-p1
@@ -158,4 +158,9 @@ r1_internal:
   contract: docs/decisions/R1.md
   nominal_latency_samples: 1602
   predecessor: https://github.com/1z44k90-cloud/pre-mix-tools/issues/22#issuecomment-7396568551
-  stage: portable_pcm_verified_mac_validation_pending
+  stage: intel_au_pcm_verified_logic_listening_pending
+  run: 47676881804
+  artifact: 15998614282
+  package_sha256: d817cdf18c91646915dc1573770929a6d5d9e0992141bfc64fed0cdc811fe02b
+  build_commit: 917e63984cc98b65f9e40b45919b0222e32ea5ff
+  au_pcm_hz_at_44100: 440.00003196
